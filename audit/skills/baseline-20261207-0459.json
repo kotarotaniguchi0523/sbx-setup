@@ -1,0 +1,10 @@
+{
+  "total": 130,
+  "active": 17,
+  "suppressed": 113,
+  "byLevel": {
+    "warning": 9,
+    "note": 8
+  },
+  "effectiveExit": 2
+}
