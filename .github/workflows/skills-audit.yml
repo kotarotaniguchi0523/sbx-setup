@@ -20,11 +20,11 @@ name: skills-audit
 # "Skill security audit" (updated each run), dated reports on the `audit/skills`
 # branch, and SARIF uploaded to Code Scanning. All actions are pinned to SHAs.
 
-# Trigger policy (decided): scheduled weekly + manual only — NOT on every push
+# Trigger policy (decided): scheduled daily + manual only — NOT on every push
 # or PR. The full offline scan belongs here; PRs scan only their delta.
 on:
   schedule:
-    - cron: "0 0 * * 1" # Mondays 00:00 UTC = 09:00 JST
+    - cron: "0 0 * * *" # daily 00:00 UTC = 09:00 JST
   workflow_dispatch:
 
 concurrency:

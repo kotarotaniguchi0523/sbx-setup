@@ -16,10 +16,9 @@ permissions: {}
 jobs:
   lock:
     if: ${{ github.ref == 'refs/heads/main' }}
+    environment: hoshuhoo
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -38,10 +37,20 @@ jobs:
       - name: Validate updated flake before opening PR
         run: nix flake check
 
+      - name: HoshuHoo App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Open a pull request with flake.lock
         id: pr
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          token: ${{ steps.app.outputs.token }}
           sign-commits: true
           branch: chore/nix-flake-lock
           delete-branch: true
@@ -52,11 +61,11 @@ jobs:
           add-paths: |
             flake.lock
 
-      # Dispatch only checks that are missing or failed at the current PR SHA.
-      # GITHUB_TOKEN-created pull_request runs can remain approval-required.
-      - name: Start CI without maintainer approval
+      # The App token (not GITHUB_TOKEN) opens the PR, so its checks start without
+      # maintainer approval; merge once the required `build` passes.
+      - name: Enable auto-merge
         if: ${{ steps.pr.outputs.pull-request-number }}
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
-        run: node tools/dispatch-pr-ci.mjs "$PR_NUMBER" chore/nix-flake-lock nix
+        run: gh pr merge "$PR_NUMBER" --auto --squash

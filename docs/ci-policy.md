@@ -35,17 +35,19 @@ Renovate も `schedule:daily`（毎日）で動く。更新系は毎日、監査
 
 更新元 1 つにつき固定ブランチ 1 本・PR 1 本とする。新しい実行は同じブランチを最新の内容で上書きするので、昨日の更新 PR と今日の更新 PR が並ばず、古い内容は破棄される。差分がなくなったら `delete-branch: true` で PR ごと閉じる。
 
-- 自前 updater（`create-pull-request` を使う Workflow）: `branch:` を固定値にし、`tools/dispatch-pr-ci.mjs` の `updateBranches` に登録する。`tools/dispatch-pr-ci.test.mjs` が「固定ブランチ 1 本・登録済み・`delete-branch: true`・schedule が毎日」を検査する。新しい updater もこの形で足す。
-- Renovate: グループ（`non-major` / `github-actions` / `nixpkgs`）と依存ごとのブランチを同じ規則で使い回し、新しい版が出たら既存 PR を更新する。メジャーは版ごとにブランチ名が変わるが、新しいメジャーが出ると古いブランチは stale として Renovate が自動で閉じる（既定の `pruneStaleBranches`）。
+- 自前 updater（`create-pull-request` を使う Workflow）: `branch:` を固定値にし、`tools/update-branches.mjs` に登録する。`tools/update-branches.test.mjs` が「固定ブランチ 1 本・登録済み・`delete-branch: true`・schedule が毎日・App トークンで PR 作成・自動マージ予約」を検査する。新しい updater もこの形で足す。
+- Renovate: 依存ごとのブランチを同じ規則で使い回し、新しい版が出たら既存 PR を更新する。メジャーは版ごとにブランチ名が変わるが、新しいメジャーが出ると古いブランチは stale として Renovate が自動で閉じる（既定の `pruneStaleBranches`）。
 
 定期監査はスキル集合だけを対象とし、リポジトリ全体をスキャナーへ渡さない。PR の差分検証と週次の全件監査を分けることで、変更がなくても週次には固定済み依存を監査できる。
 
 ## Bot の承認不要 CI
 
-自動更新のコミットは `create-pull-request` の `sign-commits: true` で署名する。
-PR 作成直後は `tools/dispatch-pr-ci.mjs` が PR の作者、同一リポジトリ、main 宛て、既知の更新ブランチを確認してチェックを起動する。成功済み・実行中は再起動しない。失敗・キャンセルは dispatch で再試行する。`GITHUB_TOKEN` による PR の通常イベントが承認待ち（`action_required`）になっている場合は、その実行を `actions/runs/{id}/approve` で承認し、同じコミットのチェックを二重に起動しない。承認が拒否された場合だけ dispatch にフォールバックする。APM / pstack は OpenCode とスキル検証、Nix 更新は全イメージと flake 検証に限定する。
+自動更新の PR は HoshuHoo App のトークンで作成・更新し、コミットは `create-pull-request` の `sign-commits: true` で署名する。
+`GITHUB_TOKEN` で作った PR の `pull_request` の実行は GitHub の仕様で承認待ち（`action_required`）になり、必須の `build` が揃わず止まる（2026-12 時点で承認待ちが 67 件溜まった）。App のトークンならこの承認は不要で、通常どおりチェックが起動する。
+PR 作成後に `gh pr merge --auto --squash` で自動マージを予約し、必須の `build` が通るとマージされる。APM / pstack は `skills-verify.mjs --gate` が通ったときだけ予約する。
+Renovate は minor / patch / pin / digest と脆弱性修正（リリース経過日数を待たず即時）を自動マージし、major は手動。
 
-そのため自動更新 PR のチェックに管理者の手動承認は要らない。承認待ちの表示自体を出さない（PR 作成を専用 GitHub App トークンへ切り替える）のは将来の選択肢で、必須ではない。
+App の秘密鍵は Environment `hoshuhoo`（デプロイ可能なブランチは main だけ）の Secret `NEON_APP_PRIVATE_KEY`、Client ID はリポジトリの Variable `NEON_APP_CLIENT_ID` に置く。
 
 GitHub の Actions 設定は、Actions を有効にし、使用する外部 Action を許可し、`can_approve_pull_request_reviews: true`（UI の「Allow GitHub Actions to create and approve pull requests」）を有効にする。既定トークンは read、書き込み権限は必要なジョブで個別に宣言する。fork 向け承認方針はこの自動更新の承認制御とは別の設定で、所有者・同一リポジトリの Renovate PR を承認不要にするために緩める必要はない。
 
@@ -60,7 +62,7 @@ GitHub の Actions 設定は、Actions を有効にし、使用する外部 Acti
 ## ローカル検証
 
 ```powershell
-node --test tools/dispatch-pr-ci.test.mjs
+node --test tools/update-branches.test.mjs
 node --check tools/skills-verify.mjs
 node tools/sisakulint.mjs
 ```
