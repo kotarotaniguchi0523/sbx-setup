@@ -19,7 +19,7 @@ dependencies:
 - repo_url: microsoft/apm
   name: apm-usage
   host: github.com
-  resolved_commit: bc0380d1de28d25ba034c9173d968791c745159b
+  resolved_commit: 4245032e911bdb02b055197d95c0ab5ef2b0d79d
   version: unknown
   virtual_path: packages/apm-guide/.apm/skills/apm-usage
   is_virtual: true
@@ -37,19 +37,19 @@ dependencies:
   - .agents/skills/apm-usage/workflow.md
   deployed_file_hashes:
     .agents/skills/apm-usage/SKILL.md: sha256:ea6d9154469f0a482f5dbfa84e7cee83683653fb62735f566cb51bcb44afade7
-    .agents/skills/apm-usage/authentication.md: sha256:8b6f6e4eb6ee7d8360beadf1a166a6225c53a1488274cc502623d281069e38ae
-    .agents/skills/apm-usage/commands.md: sha256:02ddaff446010bb8fe9b3c4979c89d546b680e96822643f04cb5ee8c123dac3f
-    .agents/skills/apm-usage/dependencies.md: sha256:3d9a059e7c88df79a510471b48b0539be22c78fbf17cc31fbc73beef3da3936d
+    .agents/skills/apm-usage/authentication.md: sha256:4711e131ce7b54b8e110a41b3722803f1ede2c0f778a166bb5c9a7937bea2834
+    .agents/skills/apm-usage/commands.md: sha256:72627e0ac7cf8daab3496b9714c45cfcd7dd8137fd7a0beef9a344313ef18eb1
+    .agents/skills/apm-usage/dependencies.md: sha256:194779ce88ff584510e0c87ee02b880f6a94f56a885500ec9ea3f83389ec599a
     .agents/skills/apm-usage/governance.md: sha256:1691a749bc3afdcdcb8e0a1df5783e44038381bcb682d67cc38e60a7943f56c6
     .agents/skills/apm-usage/installation.md: sha256:a8d33ceeb41626d809ed07e0cdd16ba74f0510b5842bab64b7f6dc3e3fdb1057
-    .agents/skills/apm-usage/package-authoring.md: sha256:e6612788640aa234098a4c3a38aeb0859b5ce3a5984e7bc5f474f2893d817b98
-    .agents/skills/apm-usage/troubleshooting.md: sha256:26eaafcebbffa717f8795a42786699b084532b3d9d045fd9f01316f530597a9f
-    .agents/skills/apm-usage/workflow.md: sha256:3fd38f78fe8efdd085fe7d82b3f7117c3cb065bf1a722bfa82ee348b7f25cc23
-  content_hash: sha256:0ad425aa8a3692d657a8ceb4bfef741a424783f4a0acc83d7425da733d14f257
+    .agents/skills/apm-usage/package-authoring.md: sha256:e5e85988f06f11826d801d887bbd06045075ca04e5781459f091d93895127a69
+    .agents/skills/apm-usage/troubleshooting.md: sha256:8ccdb12268da67f484706f825f7b5ae8fdb9bc9960defdf4212093d480b36313
+    .agents/skills/apm-usage/workflow.md: sha256:251a9374bd2dc3ef291b519442cdfe8edff7003820392cbdd1bd5ec23b9771b4
+  content_hash: sha256:eafa88cd37202b31a9dfe6390aed7cccb1939bbb56f89827b34d47190370560a
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: 4462fe3770d0df1d6d52478f9c76b56ede7cd00d
+  resolved_commit: e02b37219e4395de2b97dd562132eb083f1a9428
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -62,10 +62,10 @@ dependencies:
   - .agents/skills/waza/SKILL.md
   deployed_file_hashes:
     .agents/skills/code-explainer/SKILL.md: sha256:5390cb6bc9ddd8a6419bbf07f27ec9aae7b8e74dcdcfccf9b5acb67501ee0f8c
-    .agents/skills/waza-interactive/SKILL.md: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+    .agents/skills/waza-interactive/SKILL.md: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
     .agents/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
-    .agents/skills/waza/SKILL.md: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
-  content_hash: sha256:c594411591e4d71c943dbb59d66365b0698e2416927c2a2dc20938dcf3b2739b
+    .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
+  content_hash: sha256:29ef06683821a18df9195bcfd123fba643b3e1db9db9da6a6e76f343ac3e2a55
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
@@ -160,8 +160,8 @@ dependencies:
 - repo_url: nanaism/yomiyasu
   name: yomiyasu
   host: github.com
-  resolved_commit: 3979c750b5e1fe9892bd47bb354f0fb51d534ff2
-  version: 3.4.1
+  resolved_commit: f0b626fd7f7a4d466e0f6c6abb31dcd282c1164b
+  version: 3.5.1
   package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/yomiyasu
@@ -209,11 +209,11 @@ dependencies:
   - .agents/skills/yomiyasu/scripts/yomiyasu_lint.py
   deployed_file_hashes:
     .agents/skills/yomiyasu/LICENSE: sha256:79d802f15bc8caf67f1a83c1bdbe214ccb41a0a0275f9046b329b89c65ee1fca
-    .agents/skills/yomiyasu/SKILL.md: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
+    .agents/skills/yomiyasu/SKILL.md: sha256:fac7efb700aee49021c6aacc82be218cd9bab8630a01e6f087fba49b73e76d91
     .agents/skills/yomiyasu/UNICODE-LICENSE.txt: sha256:e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
     .agents/skills/yomiyasu/assets/algo-artis.png: sha256:57c7c204d43d0e2873e3b61221db3ac4ba75a7ce29271a6deaeb3bd09f26fdec
     .agents/skills/yomiyasu/references/audience.md: sha256:451a18af660be00065b89cf2c977711cc8c30b02a05643172fda758a083b7038
-    .agents/skills/yomiyasu/references/calques.md: sha256:6a2f7b4980d6fe58c0f191f91046f75ae5cfb97a6b4626e7efd07276a213635b
+    .agents/skills/yomiyasu/references/calques.md: sha256:4004b7927ee9d537243988a4eddcb892eef3f59f3f3bd99c6db164b98921ca4e
     .agents/skills/yomiyasu/references/doc-types/article.md: sha256:e5009c496b4b4ac8974c16f2f15b0f8ce93620863dfe721803b01138db845716
     .agents/skills/yomiyasu/references/doc-types/essay.md: sha256:fd8b888d3599747040c416df696ab39b9d9b962ce19a9229544b691ef43742af
     .agents/skills/yomiyasu/references/doc-types/formal.md: sha256:6b4121d4e57d52fb60fb428770a4504c53e1fb06c3fa20e57a1fcd56ce933141
@@ -230,7 +230,7 @@ dependencies:
     .agents/skills/yomiyasu/references/domains/business.md: sha256:b68dbdf15d0145462794ba638c795cc9f13be9fe4d59e7dedafa945da6689aa3
     .agents/skills/yomiyasu/references/domains/essay.md: sha256:5dccd1810c1b99b87e4bd27538240c32406be64280a4c6ee8be1ef9521eb3694
     .agents/skills/yomiyasu/references/domains/tech.md: sha256:a45800b3fea46b45456ad00b8607f5ef347ede53d6a51f65826e1423f47d634a
-    .agents/skills/yomiyasu/references/fact-recovery-details.md: sha256:9359c801872643adef0b6ea56239f97314d9b70e6426dded6d880c9a7dd61749
+    .agents/skills/yomiyasu/references/fact-recovery-details.md: sha256:fdbf9de2e11942e5128a73e119c66799ea35511955e7a088cd4ec328925aa2e4
     .agents/skills/yomiyasu/references/fact-recovery.md: sha256:36056bcfef43b48b9c17b063c53f34e8d8b7e061895f5dea26847d5c9a2a2e63
     .agents/skills/yomiyasu/references/gemini-syntax.md: sha256:78b593952303fe2f02f44921fe553925acdcd830cdb41ad1c9cae488ff8d25a3
     .agents/skills/yomiyasu/references/lists/fact-gaps.txt: sha256:c78da500dcddc76978fecd1a7a9f3318d9feabf0db78387a41662a4545e6964f
@@ -241,16 +241,16 @@ dependencies:
     .agents/skills/yomiyasu/references/lists/nominalization.txt: sha256:cfe31060efc6d165c30b1619ab574ec405312a80bfb00387efc6557911614be0
     .agents/skills/yomiyasu/references/lists/renyo-nouns.txt: sha256:0642b6ba40e4707af4715463d7433c0215087a8e068b00e7894b73e89365997a
     .agents/skills/yomiyasu/references/lists/thin-evaluation.txt: sha256:b2cf6a8e1fc424d1bcac15e2aa2045a98ec77a002e2830692922a8f97ee406e4
-    .agents/skills/yomiyasu/references/persona.md: sha256:2e8f83550d1ee55066a8c83c594d1a2f34e87b910fb1fc1c67c30839e8bbb21f
-    .agents/skills/yomiyasu/references/rephrase-test.md: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
+    .agents/skills/yomiyasu/references/persona.md: sha256:2d955977f564d2334d5d14fd9ccbad94128b0c42d58a90c6dfe4393d968ccbca
+    .agents/skills/yomiyasu/references/rephrase-test.md: sha256:44f66e72aac1a4ca645f213d55b61f12bbbc166b6860973aea54d0effb1496b7
     .agents/skills/yomiyasu/references/review-points.md: sha256:fb187881f99ad3e0a945b1e011597299b8af7ca6af7da78071c459cc13ea87ea
     .agents/skills/yomiyasu/references/slop-catalog.md: sha256:25b38064d9d192d63bf1b5552df291608cf12534d675c4f7ee0a6ccf9d11fb00
-    .agents/skills/yomiyasu/scripts/markdown_visibility.py: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
-    .agents/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
-    .agents/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
-    .agents/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
-    .agents/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
-  content_hash: sha256:447c7c5015724442f447208b5e1c8f3f0d10a663aabf1f6440750272613e5560
+    .agents/skills/yomiyasu/scripts/markdown_visibility.py: sha256:c9c5f7b25531f0e08647adccc4567e35fdaa4ae6b275847770fb195204ec3dd0
+    .agents/skills/yomiyasu/scripts/yomiyasu_check.py: sha256:2fb2828907154c365e9fd866daae8cbadff22fdd5d17f751a219dfb026ee0776
+    .agents/skills/yomiyasu/scripts/yomiyasu_diff.py: sha256:fa589277b31c53537327aeb5f5116617b3a424cca9d590af535e5f811a4c4735
+    .agents/skills/yomiyasu/scripts/yomiyasu_hook.py: sha256:2b49620f8ee82a02c2db4e4e5efecacad555e586a0848eba2ec79b3eeac32703
+    .agents/skills/yomiyasu/scripts/yomiyasu_lint.py: sha256:7673517b195c648cd1aef03358631ec8da082ff9424a360d4426cb5e2fb98857
+  content_hash: sha256:670dfa2974aa8fa374d094d5691c996cca1b7a670bd043688fa73945753b815f
   declared_license: MIT
 - repo_url: yusukebe/ax
   name: ax
@@ -5844,7 +5844,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:8b6f6e4eb6ee7d8360beadf1a166a6225c53a1488274cc502623d281069e38ae
+  content_hash: sha256:4711e131ce7b54b8e110a41b3722803f1ede2c0f778a166bb5c9a7937bea2834
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/commands.md
@@ -5853,7 +5853,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:02ddaff446010bb8fe9b3c4979c89d546b680e96822643f04cb5ee8c123dac3f
+  content_hash: sha256:72627e0ac7cf8daab3496b9714c45cfcd7dd8137fd7a0beef9a344313ef18eb1
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/dependencies.md
@@ -5862,7 +5862,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:3d9a059e7c88df79a510471b48b0539be22c78fbf17cc31fbc73beef3da3936d
+  content_hash: sha256:194779ce88ff584510e0c87ee02b880f6a94f56a885500ec9ea3f83389ec599a
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/governance.md
@@ -5889,7 +5889,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:e6612788640aa234098a4c3a38aeb0859b5ce3a5984e7bc5f474f2893d817b98
+  content_hash: sha256:e5e85988f06f11826d801d887bbd06045075ca04e5781459f091d93895127a69
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/troubleshooting.md
@@ -5898,7 +5898,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:26eaafcebbffa717f8795a42786699b084532b3d9d045fd9f01316f530597a9f
+  content_hash: sha256:8ccdb12268da67f484706f825f7b5ae8fdb9bc9960defdf4212093d480b36313
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/workflow.md
@@ -5907,7 +5907,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:3fd38f78fe8efdd085fe7d82b3f7117c3cb065bf1a722bfa82ee348b7f25cc23
+  content_hash: sha256:251a9374bd2dc3ef291b519442cdfe8edff7003820392cbdd1bd5ec23b9771b4
 - kind: project-relative
   target: opencode
   value: .agents/skills/ax
@@ -6357,7 +6357,7 @@ deployments:
   owners:
   - microsoft/waza
   active_owner: microsoft/waza
-  content_hash: sha256:6976d7c90efce2fa934871265085abaceb59bc722d6218307c7a1d962838be71
+  content_hash: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
 - kind: project-relative
   target: opencode
   value: .agents/skills/waza-interactive/tests/eval.yaml
@@ -6375,7 +6375,7 @@ deployments:
   owners:
   - microsoft/waza
   active_owner: microsoft/waza
-  content_hash: sha256:e7ef60562bbf3535d7ca4b8b8b9d5c65bd210a37a03ef00e19e43be16b4f960e
+  content_hash: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu
@@ -6402,7 +6402,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:e12341e6a5ca956be2589cfcd5fa5675913add02ddd168c5d5cd04f0b22fb709
+  content_hash: sha256:fac7efb700aee49021c6aacc82be218cd9bab8630a01e6f087fba49b73e76d91
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/UNICODE-LICENSE.txt
@@ -6438,7 +6438,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:6a2f7b4980d6fe58c0f191f91046f75ae5cfb97a6b4626e7efd07276a213635b
+  content_hash: sha256:4004b7927ee9d537243988a4eddcb892eef3f59f3f3bd99c6db164b98921ca4e
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/references/doc-types/article.md
@@ -6591,7 +6591,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:9359c801872643adef0b6ea56239f97314d9b70e6426dded6d880c9a7dd61749
+  content_hash: sha256:fdbf9de2e11942e5128a73e119c66799ea35511955e7a088cd4ec328925aa2e4
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/references/fact-recovery.md
@@ -6690,7 +6690,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:2e8f83550d1ee55066a8c83c594d1a2f34e87b910fb1fc1c67c30839e8bbb21f
+  content_hash: sha256:2d955977f564d2334d5d14fd9ccbad94128b0c42d58a90c6dfe4393d968ccbca
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/references/rephrase-test.md
@@ -6699,7 +6699,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:1086593de2fbcbcc577ca68c155d441f9fbe3bb72a229340cb639b4538207304
+  content_hash: sha256:44f66e72aac1a4ca645f213d55b61f12bbbc166b6860973aea54d0effb1496b7
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/references/review-points.md
@@ -6726,7 +6726,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:94d64b9e09386842b750944f6eb553ca0a0034cbc96be992a576d00ff985e27f
+  content_hash: sha256:c9c5f7b25531f0e08647adccc4567e35fdaa4ae6b275847770fb195204ec3dd0
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/scripts/yomiyasu_check.py
@@ -6735,7 +6735,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:49b5a3492a6d1ac98085e8e34a5a0df6b813b9109159fe145004e7baee135844
+  content_hash: sha256:2fb2828907154c365e9fd866daae8cbadff22fdd5d17f751a219dfb026ee0776
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/scripts/yomiyasu_diff.py
@@ -6744,7 +6744,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:275625a234f8b00b7dfcddb5084dd1a629a0d0213df02c348420987fd3c54ab1
+  content_hash: sha256:fa589277b31c53537327aeb5f5116617b3a424cca9d590af535e5f811a4c4735
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/scripts/yomiyasu_hook.py
@@ -6753,7 +6753,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:9ae600e4f04db0435c39830f65752f727e2db31918a2eaa005129015f0d9b854
+  content_hash: sha256:2b49620f8ee82a02c2db4e4e5efecacad555e586a0848eba2ec79b3eeac32703
 - kind: project-relative
   target: opencode
   value: .agents/skills/yomiyasu/scripts/yomiyasu_lint.py
@@ -6762,7 +6762,7 @@ deployments:
   owners:
   - nanaism/yomiyasu
   active_owner: nanaism/yomiyasu
-  content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
+  content_hash: sha256:7673517b195c648cd1aef03358631ec8da082ff9424a360d4426cb5e2fb98857
 - kind: project-relative
   target: opencode
   value: .opencode/agents/comment-sicko.md
