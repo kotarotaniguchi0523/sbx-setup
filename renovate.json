@@ -7,6 +7,7 @@
   "prConcurrentLimit": 4,
   "prHourlyLimit": 2,
   "vulnerabilityAlerts": {
+    "minimumReleaseAge": "3 days",
     "enabled": true,
     "labels": ["security"],
     "automerge": false
@@ -72,11 +73,11 @@
       "enabled": false
     },
     {
-      "description": "Security fixes from Dependabot alerts: no release-age delay, high priority",
+      "description": "Security fixes from Dependabot alerts: usual release age, high priority",
       "matchCategories": ["security"],
       "labels": ["security"],
       "prPriority": 20,
-      "minimumReleaseAge": "0 days"
+      "minimumReleaseAge": "3 days"
     },
     {
       "description": "Pin base image digests and keep them updated",
