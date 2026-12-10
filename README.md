@@ -419,7 +419,7 @@ lefthook install
 
 `flake.nix` でこのリポジトリの依存を管理する。
 
-- devShell: `nodejs_24` / `go` / `git` / `gh` / `curl` / `jq` / `lefthook` / `betterleaks`（Linux は `docker-client`）
+- devShell: `nodejs-official` (Node.js 26 公式ビルド) / `go` / `git` / `gh` / `curl` / `jq` / `lefthook` / `betterleaks`（Linux は `docker-client`）
 - `bundle`（イメージに入れる CLI 一式）: nixpkgs の `uv` `gh` `apm-cli` `agent-browser` ほか ＋ 自前導出 `waza` `ax` `depgraph` `sisakulint`
 - ※ `mise` / `pnpm` は Nix ではなく**ベンダー公式イメージ**から `COPY --from` で取り込む（`jdxcode/mise`, `ghcr.io/pnpm/pnpm`。どちらも単体バイナリで、nixpkgs より上流の追随が速い）。digest ピンは base イメージと同じく Renovate が更新
 - `nix build .#bundle`（個別は `.#waza` `.#ax` `.#sisakulint`）
