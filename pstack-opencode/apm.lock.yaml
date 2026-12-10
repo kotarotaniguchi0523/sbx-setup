@@ -19,7 +19,7 @@ dependencies:
 - repo_url: microsoft/apm
   name: apm-usage
   host: github.com
-  resolved_commit: 4245032e911bdb02b055197d95c0ab5ef2b0d79d
+  resolved_commit: 60bc2312721f6ef58621b9acabc3afc8cd9ea855
   version: unknown
   virtual_path: packages/apm-guide/.apm/skills/apm-usage
   is_virtual: true
@@ -39,17 +39,17 @@ dependencies:
     .agents/skills/apm-usage/SKILL.md: sha256:ea6d9154469f0a482f5dbfa84e7cee83683653fb62735f566cb51bcb44afade7
     .agents/skills/apm-usage/authentication.md: sha256:4711e131ce7b54b8e110a41b3722803f1ede2c0f778a166bb5c9a7937bea2834
     .agents/skills/apm-usage/commands.md: sha256:72627e0ac7cf8daab3496b9714c45cfcd7dd8137fd7a0beef9a344313ef18eb1
-    .agents/skills/apm-usage/dependencies.md: sha256:194779ce88ff584510e0c87ee02b880f6a94f56a885500ec9ea3f83389ec599a
+    .agents/skills/apm-usage/dependencies.md: sha256:c7bf1cf8f039d994fef2d41001b679f653a51748a53e4a3ac7b1bcc530c30a38
     .agents/skills/apm-usage/governance.md: sha256:1691a749bc3afdcdcb8e0a1df5783e44038381bcb682d67cc38e60a7943f56c6
     .agents/skills/apm-usage/installation.md: sha256:a8d33ceeb41626d809ed07e0cdd16ba74f0510b5842bab64b7f6dc3e3fdb1057
-    .agents/skills/apm-usage/package-authoring.md: sha256:e5e85988f06f11826d801d887bbd06045075ca04e5781459f091d93895127a69
+    .agents/skills/apm-usage/package-authoring.md: sha256:a917b1af4cdcc16ebf41f1ebdfc1438384158a610b770e045cb396e0dc4970ff
     .agents/skills/apm-usage/troubleshooting.md: sha256:8ccdb12268da67f484706f825f7b5ae8fdb9bc9960defdf4212093d480b36313
     .agents/skills/apm-usage/workflow.md: sha256:251a9374bd2dc3ef291b519442cdfe8edff7003820392cbdd1bd5ec23b9771b4
-  content_hash: sha256:eafa88cd37202b31a9dfe6390aed7cccb1939bbb56f89827b34d47190370560a
+  content_hash: sha256:08d174703473a007042e769f66aabbc746161be58aee29ed648b8a2cfc862dec
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: e02b37219e4395de2b97dd562132eb083f1a9428
+  resolved_commit: c63dc2efcc545063297347a1e1e3052a6f878337
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -65,7 +65,7 @@ dependencies:
     .agents/skills/waza-interactive/SKILL.md: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
     .agents/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
     .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
-  content_hash: sha256:29ef06683821a18df9195bcfd123fba643b3e1db9db9da6a6e76f343ac3e2a55
+  content_hash: sha256:ed7bb79ea749f311ff94890601019ec44d2b5d2e8886787b01485b243beeced3
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
@@ -771,6 +771,24 @@ deployments:
   content_hash: sha256:f7e0a753da6c553bedfdcc6f6cb002f86347b9eb7d471593b2248a89c0aed03c
 - kind: project-relative
   target: legacy
+  value: .agents/skills/no-prose
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/no-prose/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:715cdb6589b2a32517d0ec2af91b465b9761109c9cef8fa2cedd88a1c9e67da6
+- kind: project-relative
+  target: legacy
   value: .agents/skills/poteto-help
   runtime: null
   scope: project
@@ -786,7 +804,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9f68f6cf0d0069c997becdf55ccd794b5b540f7b610b61a6dcc232d242ab9607
+  content_hash: sha256:94e71c420759862cab07b6e8059748d1da4ddc6490ebf5132b0da411d7d19f9d
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-help/references/prompting.md
@@ -804,7 +822,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3563fb3b174264d73a2ad012f4e3de5fa194c0a23c6c5423295a6e642820ff10
+  content_hash: sha256:dacb7ffdaee3e62d70f58f2b1bac5aa41ea87d16eab15c4fa65b28abad05f970
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-mode
@@ -885,7 +903,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
+  content_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
 - kind: project-relative
   target: legacy
   value: .agents/skills/poteto-mode/playbooks/feature.md
@@ -1857,7 +1875,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:da933c8ba9c9fc9567d36baa4af9ccc57a5ba802cfc29af22682ca3d30371888
+  content_hash: sha256:df1f306d5c3627fa182ae84aea6bfb93e07235d4faad4bf8f5e069617eaab442
 - kind: project-relative
   target: legacy
   value: .agents/skills/statechart/references/render.md
@@ -1866,7 +1884,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:8cca446eb0c8f87f2ef7b97c4b149f59aacdc153134b4217c4bcde09b10ac3c4
+  content_hash: sha256:bc96fbf39d013fd8f580fba0a3a4edd49e939bf7e9c03f4f045cb6d13d897f84
 - kind: project-relative
   target: legacy
   value: .agents/skills/statechart/scripts/backends/cfg.ts
@@ -2013,6 +2031,204 @@ deployments:
   content_hash: sha256:058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448
 - kind: project-relative
   target: legacy
+  value: .agents/skills/statechart/scripts/lean/Extract.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/backends/lemma-chart.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/backends/mermaid.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/backends/proof-chart.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/backends/report.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/frontends/facts.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/frontends/view.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/ir.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/attribute.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/blocks.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/budget.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/check.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/contract.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/fold.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/inline.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/mark.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/reduce.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/trust.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/passes/view-lemmas.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/pipeline.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/run.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/lean/toolchain.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d
+- kind: project-relative
+  target: legacy
   value: .agents/skills/statechart/scripts/package.json
   runtime: null
   scope: project
@@ -2127,7 +2343,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1
+  content_hash: sha256:52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
 - kind: project-relative
   target: legacy
   value: .agents/skills/statechart/scripts/test/ConfigOracle.java
@@ -5469,6 +5685,600 @@ deployments:
   content_hash: sha256:12c8403517b423ea7af0ed5c5d788ff872f9ba127ca11555ae128076a27a83ca
 - kind: project-relative
   target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-attribute.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1d47b3c4e09f66a98548466b91dfda90540b278d65ed2563943e6fef0969b74c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-cli.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:e5b12c3cbb50cf60f8dc2cc90060d3623922ee39b0599062d63443228391b067
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f75965305bf0eae6b2cf25bce77a2cf56a8b2f795a867f051bcdb189ccdb5703
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a82340e6f704788191288fd3427e64d72f80ad4402ececfed8c9587fcefb1a52
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:66bc702eb4116daf4333edcf721c8a22d20a552c112edaad0f23a95d55d8b643
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b7b3813baaa966bffe900382ca8a0c19a61166eae798f7a0b0862d152dbc4caa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:53aae0d03209c54a3d221cb237061f10a0471db462c08714cad9b24039925086
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Clean/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Clean/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6dc559d07add0d4703001a00825c58301d104ca5e4ea22ff8f33956fde3fa518
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0d62d7ad9d629502ba7754986389338cd33628a6d1600cece882ec7ab3cd6ad1
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0452d60b29b8392e2b38cf6afbd10654289db3ebb787b8079c1465fa5645c6c8
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Clean/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:549810aa2bbdfd4ac72ff3b8f549e485e6466fb658a71336e52bd093f5502103
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:dadaea4efce31360a86c6b286bbb93056699441441849549ff9d58c1aeb8858b
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a4406ac1604aec18728995821d7e5bea5f6604f819bb8a31d3531a9f2178e709
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:21b4f82bd00ccfff8ed7732d4ad34b3dc952d105085fc193c43592197e375a90
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:64c2568b90949e5a503a228cf747a1684bb2b1b0e00008280b472eefd4ef8c01
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:250e861134f2c08c1bf69c1c0e3bb69002ac71c90a1c771d46fed38da0db63f3
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:269f41e897aead427f85a963b51d745c660ac2a9820233d60fd2151f563a4919
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:94b51a4730c819a22ec856b43cc2dbd8dac06c7165b23ead0a1d38b2305a6de7
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:24606913213762943b3f1389da34d84f86a032aeaf452ec0797bcca9aa971d04
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:efdf8f59e2de22c6a099f82deeca86e8a5c553011361115b343c2d81e672301d
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d61491532c67098e4034a3c617c6595d0866a61ddd3a6e358ac61eab2170393c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:eea7b072dce25abb07d9123ddf50baed523da2e8c7a1b2f6fb691d6447dd070c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5f0374849709cb115bbf10d3a07f168eefb8a01536c37e2d1c614c281e193e05
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:11f365ed65a15db04fe476df46f2916bd4706714e3c58b26382f6a95e4ee9d5c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7158dfb17ecf56712e4413f950f79911b0cf931fdaa89830de15db54b42d2b91
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:f6ea3ac328fc2878a9a9d5faf06ece1efde91cf4f80104d99df6974002e96c59
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:468fed97e7a0c5227a5f4a0eaf9193d42130033e5bca1b34423354708a6c1ab6
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:edbb3aeffbf4ac61006a0185cdd1d957b4e57afdc1174f8cc7d642f6f52fa967
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9af8f3004d42413eecbda96e2637a3eef3ad415c5327d666c3edad8e31f08afd
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1af31b0a53e7ac75b8cf363cf27ad18818c1ce4e870bd76a1ee2cfe71f01ee2e
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:344a485cf2c17282c61fed675db0b4b417ba90682755919583ce9be942913a6e
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2f4f33fe078c581a11d0665a5d97c92b324e99356aabdedc2ea0c6c1439af6bf
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2bf12895f873e729a699b32e31da8352e2575842c7716c4d8f53514976cf461a
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/Mutual/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b67d7a57f4809add4d8e33c1e89d76959af42922afcc77a8d3039d33c0c21d09
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:54f4b7144282b9a07cd2d789a07b2d3d73219460a03010c5bfbb4920a599665c
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:3a78309d07368054e08ee9f975cf9f97e089f85cfe8c963d89232f94ec7ea916
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8db6b8334ec1b07b0be9f4c71e0e88cb341a8241f7e7af6538ef1ccd595a8370
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:29a5b6c8065a45016cd31746b3ef78b4f07be0e09c2ec7e53b77786664194c98
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a6a5ca2ebb11dd2be54cb411b73eb8c3b355c930a4fc1736e788c54b96d89939
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:755cd2fba4d7c25fba68e83b75273cc84207c11302bb0016b8696adf20163164
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1dcdf0d00cb9da6cd2a0e01e4e43a2b1548c83f9d89acf1ed94ed7ab1269b8ff
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:8d1d4942fe8908637c9baa8974b1f7b69be1adb20660738f9394f7584639b747
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/TermMode/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:87b39fc5472c2b9dffca1ab99d63291bf2d89bfe1d18d86d3146d2c977ae4143
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:badd9631cbeb1444946630c24f55b10427714e7c3068a3714001982d3b9ca499
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:60eab0c02c3ef3b40bfa5c9150bdd3b884319f1cf40078ba237e8c83586d1690
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d3bc8088575f93962e55d28c66e0936f4048566e1d855267b635270965a13fd4
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:d80609eefe9918bbbdbcde8f2d184c6b599c1ff45d4734e190a1a6d93a1a4fd8
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:fcc0e88539c33834c4db59c54851fd92e930f6cf54fe48c3ed4fc62341e4adfe
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-deps.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9cd77c18d07ef598642835e45542ade78988b206ecdad5520ffda0bc8e78527f
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-live.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:22dbeea6bbfb9c1c14e077d6c41af0e978ac61526157725472fb037c304b0121
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-render.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7dc81448fcf93cd6d73b65158813f7e964cd0ddb54faa684572ffd6dfe0a8576
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-steps.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:0b69522214bef8a7fc7c40f3db13d8e3764498d0aef2ce85ae11056f29766497
+- kind: project-relative
+  target: legacy
+  value: .agents/skills/statechart/scripts/test/lean-view.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a61ac178d51a68ba70cd1d81e7a8c09416f539c04767df6759037b2d72594443
+- kind: project-relative
+  target: legacy
   value: .agents/skills/statechart/scripts/test/messages.test.ts
   runtime: null
   scope: project
@@ -5484,7 +6294,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0f091c3e6e104fd545e113ad437df8d4856618a775073a37d41050ebf663e479
+  content_hash: sha256:e2f6bc9809abad6036bf9993ab423150e04a4f6e57d0c9d02bddc6099a316803
 - kind: project-relative
   target: legacy
   value: .agents/skills/statechart/scripts/test/plain-tlc.test.ts
@@ -5538,7 +6348,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b
+  content_hash: sha256:9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58
 - kind: project-relative
   target: legacy
   value: .agents/skills/swarm
@@ -5862,7 +6672,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:194779ce88ff584510e0c87ee02b880f6a94f56a885500ec9ea3f83389ec599a
+  content_hash: sha256:c7bf1cf8f039d994fef2d41001b679f653a51748a53e4a3ac7b1bcc530c30a38
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/governance.md
@@ -5889,7 +6699,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:e5e85988f06f11826d801d887bbd06045075ca04e5781459f091d93895127a69
+  content_hash: sha256:a917b1af4cdcc16ebf41f1ebdfc1438384158a610b770e045cb396e0dc4970ff
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/troubleshooting.md
@@ -6838,6 +7648,8 @@ local_deployed_files:
 - .agents/skills/make-bot-ui/SKILL.md
 - .agents/skills/no-comments
 - .agents/skills/no-comments/SKILL.md
+- .agents/skills/no-prose
+- .agents/skills/no-prose/SKILL.md
 - .agents/skills/poteto-help
 - .agents/skills/poteto-help/SKILL.md
 - .agents/skills/poteto-help/references/prompting.md
@@ -6976,6 +7788,28 @@ local_deployed_files:
 - .agents/skills/statechart/scripts/ir.ts
 - .agents/skills/statechart/scripts/janitor.ts
 - .agents/skills/statechart/scripts/kill.ts
+- .agents/skills/statechart/scripts/lean/Extract.lean
+- .agents/skills/statechart/scripts/lean/backends/lemma-chart.ts
+- .agents/skills/statechart/scripts/lean/backends/mermaid.ts
+- .agents/skills/statechart/scripts/lean/backends/proof-chart.ts
+- .agents/skills/statechart/scripts/lean/backends/report.ts
+- .agents/skills/statechart/scripts/lean/frontends/facts.ts
+- .agents/skills/statechart/scripts/lean/frontends/view.ts
+- .agents/skills/statechart/scripts/lean/ir.ts
+- .agents/skills/statechart/scripts/lean/passes/attribute.ts
+- .agents/skills/statechart/scripts/lean/passes/blocks.ts
+- .agents/skills/statechart/scripts/lean/passes/budget.ts
+- .agents/skills/statechart/scripts/lean/passes/check.ts
+- .agents/skills/statechart/scripts/lean/passes/contract.ts
+- .agents/skills/statechart/scripts/lean/passes/fold.ts
+- .agents/skills/statechart/scripts/lean/passes/inline.ts
+- .agents/skills/statechart/scripts/lean/passes/mark.ts
+- .agents/skills/statechart/scripts/lean/passes/reduce.ts
+- .agents/skills/statechart/scripts/lean/passes/trust.ts
+- .agents/skills/statechart/scripts/lean/passes/view-lemmas.ts
+- .agents/skills/statechart/scripts/lean/pipeline.ts
+- .agents/skills/statechart/scripts/lean/run.ts
+- .agents/skills/statechart/scripts/lean/toolchain.ts
 - .agents/skills/statechart/scripts/package.json
 - .agents/skills/statechart/scripts/passes/annotate.ts
 - .agents/skills/statechart/scripts/passes/label.ts
@@ -7360,6 +8194,72 @@ local_deployed_files:
 - .agents/skills/statechart/scripts/test/grid/sany.out
 - .agents/skills/statechart/scripts/test/java.ts
 - .agents/skills/statechart/scripts/test/labels.ts
+- .agents/skills/statechart/scripts/test/lean-attribute.test.ts
+- .agents/skills/statechart/scripts/test/lean-cli.test.ts
+- .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/Clean/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/Clean/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/Clean/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/Mutual/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/TermMode/report.md
+- .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean
+- .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit
+- .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json
+- .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd
+- .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md
+- .agents/skills/statechart/scripts/test/lean-deps.test.ts
+- .agents/skills/statechart/scripts/test/lean-live.test.ts
+- .agents/skills/statechart/scripts/test/lean-render.test.ts
+- .agents/skills/statechart/scripts/test/lean-steps.test.ts
+- .agents/skills/statechart/scripts/test/lean-view.test.ts
 - .agents/skills/statechart/scripts/test/messages.test.ts
 - .agents/skills/statechart/scripts/test/pipeline.test.ts
 - .agents/skills/statechart/scripts/test/plain-tlc.test.ts
@@ -7432,9 +8332,10 @@ local_deployed_file_hashes:
   .agents/skills/maintain-verification-skill/SKILL.md: sha256:0dd2b2ba6d7524c3ad8ea395da4138bf74285c501fe09c1537952a0a5460f914
   .agents/skills/make-bot-ui/SKILL.md: sha256:389432e3665bf8c0a4faaaac7b10c0877c1d5ffa4ccdb5aa5306057fb63422a2
   .agents/skills/no-comments/SKILL.md: sha256:f7e0a753da6c553bedfdcc6f6cb002f86347b9eb7d471593b2248a89c0aed03c
-  .agents/skills/poteto-help/SKILL.md: sha256:9f68f6cf0d0069c997becdf55ccd794b5b540f7b610b61a6dcc232d242ab9607
+  .agents/skills/no-prose/SKILL.md: sha256:715cdb6589b2a32517d0ec2af91b465b9761109c9cef8fa2cedd88a1c9e67da6
+  .agents/skills/poteto-help/SKILL.md: sha256:94e71c420759862cab07b6e8059748d1da4ddc6490ebf5132b0da411d7d19f9d
   .agents/skills/poteto-help/references/prompting.md: sha256:839a6fd65fdcba1dd89c3edd3d163b1bd9718019a860d291de4c2102db6f6d65
-  .agents/skills/poteto-help/references/recipes.md: sha256:3563fb3b174264d73a2ad012f4e3de5fa194c0a23c6c5423295a6e642820ff10
+  .agents/skills/poteto-help/references/recipes.md: sha256:dacb7ffdaee3e62d70f58f2b1bac5aa41ea87d16eab15c4fa65b28abad05f970
   .agents/skills/poteto-mode/SKILL.md: sha256:fb9575319b8fd2b043e2ca1e420ddddb8cfd23256ce4560483160899a66151f2
   .agents/skills/poteto-mode/playbooks/authoring-a-skill.md: sha256:f6a13a445c360b48d6cd72780ac01955f45b82826476efe0e67c7559329407aa
   .agents/skills/poteto-mode/playbooks/autonomous-run.md: sha256:ce33701718b28e3bbcfefd739b4fdcfddd0baf2949c39b1be38679927e7e7958
@@ -7442,7 +8343,7 @@ local_deployed_file_hashes:
   .agents/skills/poteto-mode/playbooks/autopilot-stack.md: sha256:3dc6961df12a74a917571c21de482b42939b728cb4879d1852c51fd9fbabd152
   .agents/skills/poteto-mode/playbooks/babysit.md: sha256:06fed1fa997c8899d7365fb0f21c0177084fcb8d0561841d2eca753660f63a85
   .agents/skills/poteto-mode/playbooks/bug-fix.md: sha256:ef2e271e45fd540c9362992a4e7fc637856f6d53dda84241dcc3404d196e4275
-  .agents/skills/poteto-mode/playbooks/eval.md: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
+  .agents/skills/poteto-mode/playbooks/eval.md: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
   .agents/skills/poteto-mode/playbooks/feature.md: sha256:beb7b527049eab12052deac8a32e6ee7f6cf26e7ebffb3c3f5d6cead1ec7df7e
   .agents/skills/poteto-mode/playbooks/hillclimb.md: sha256:a1d71e026d648991646533539939641f33508d5a02340f5041482ddd58116216
   .agents/skills/poteto-mode/playbooks/investigation.md: sha256:1009fdb6596a9c06cb93e224ec86bfb60226f2c603474c968a4f2c2983e96a69
@@ -7519,8 +8420,8 @@ local_deployed_file_hashes:
   .agents/skills/show-me-your-work/SKILL.md: sha256:37358d60a774610868d79d7815e47bcec20d338c937e54cfed5dcb72dba19f20
   .agents/skills/show-me-your-work/references/decision-log-template.tsv: sha256:6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76
   .agents/skills/show-me-your-work/scripts/log.sh: sha256:a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e
-  .agents/skills/statechart/SKILL.md: sha256:da933c8ba9c9fc9567d36baa4af9ccc57a5ba802cfc29af22682ca3d30371888
-  .agents/skills/statechart/references/render.md: sha256:8cca446eb0c8f87f2ef7b97c4b149f59aacdc153134b4217c4bcde09b10ac3c4
+  .agents/skills/statechart/SKILL.md: sha256:df1f306d5c3627fa182ae84aea6bfb93e07235d4faad4bf8f5e069617eaab442
+  .agents/skills/statechart/references/render.md: sha256:bc96fbf39d013fd8f580fba0a3a4edd49e939bf7e9c03f4f045cb6d13d897f84
   .agents/skills/statechart/scripts/backends/cfg.ts: sha256:aea4d8766d214e7fa08f4881f1037319655e75eb56652e1b6d5d4f13a162e3e1
   .agents/skills/statechart/scripts/backends/mermaid.ts: sha256:ce293d34ce3928d93329bd6d1a889d5722620008dae4339add79ef226c3f9b88
   .agents/skills/statechart/scripts/backends/plain-text.ts: sha256:e2bedb855eb3806ec3fe7a7bfa49baa309fb4cf0da425b5fe1e0686268ce255a
@@ -7537,6 +8438,28 @@ local_deployed_file_hashes:
   .agents/skills/statechart/scripts/ir.ts: sha256:5602beca4e4ac08421cfa07e4da989f0e75439f1d136cc923226909e771dc7ff
   .agents/skills/statechart/scripts/janitor.ts: sha256:defac41e4cbfca3044c5078c544a0667f857a610c500c5ec96cb3bfaeec7120b
   .agents/skills/statechart/scripts/kill.ts: sha256:058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448
+  .agents/skills/statechart/scripts/lean/Extract.lean: sha256:61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e
+  .agents/skills/statechart/scripts/lean/backends/lemma-chart.ts: sha256:c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4
+  .agents/skills/statechart/scripts/lean/backends/mermaid.ts: sha256:d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d
+  .agents/skills/statechart/scripts/lean/backends/proof-chart.ts: sha256:e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3
+  .agents/skills/statechart/scripts/lean/backends/report.ts: sha256:794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2
+  .agents/skills/statechart/scripts/lean/frontends/facts.ts: sha256:cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759
+  .agents/skills/statechart/scripts/lean/frontends/view.ts: sha256:deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260
+  .agents/skills/statechart/scripts/lean/ir.ts: sha256:98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503
+  .agents/skills/statechart/scripts/lean/passes/attribute.ts: sha256:dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab
+  .agents/skills/statechart/scripts/lean/passes/blocks.ts: sha256:109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99
+  .agents/skills/statechart/scripts/lean/passes/budget.ts: sha256:49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9
+  .agents/skills/statechart/scripts/lean/passes/check.ts: sha256:89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace
+  .agents/skills/statechart/scripts/lean/passes/contract.ts: sha256:f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911
+  .agents/skills/statechart/scripts/lean/passes/fold.ts: sha256:02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907
+  .agents/skills/statechart/scripts/lean/passes/inline.ts: sha256:bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0
+  .agents/skills/statechart/scripts/lean/passes/mark.ts: sha256:4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45
+  .agents/skills/statechart/scripts/lean/passes/reduce.ts: sha256:ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151
+  .agents/skills/statechart/scripts/lean/passes/trust.ts: sha256:ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c
+  .agents/skills/statechart/scripts/lean/passes/view-lemmas.ts: sha256:c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8
+  .agents/skills/statechart/scripts/lean/pipeline.ts: sha256:d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e
+  .agents/skills/statechart/scripts/lean/run.ts: sha256:ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257
+  .agents/skills/statechart/scripts/lean/toolchain.ts: sha256:765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d
   .agents/skills/statechart/scripts/package.json: sha256:2c36842f391275b0f343a38947560adee155fab4a744eacef1e595e9f07c4e3d
   .agents/skills/statechart/scripts/passes/annotate.ts: sha256:dc8eeee09c3a9a0c060f32fb1d554e01bd80e5265751cdeb041ef3e19561b92a
   .agents/skills/statechart/scripts/passes/label.ts: sha256:b5ef402369c5e7846be1fd39165e95cbfe715fc36eb9331a0401b26523c539c9
@@ -7549,7 +8472,7 @@ local_deployed_file_hashes:
   .agents/skills/statechart/scripts/pipeline.ts: sha256:8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543
   .agents/skills/statechart/scripts/run.ts: sha256:fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7
   .agents/skills/statechart/scripts/statechart: sha256:aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13
-  .agents/skills/statechart/scripts/statechart.ts: sha256:5d5feff7d78204c828a8e30d531d23419234a81a7149dc3e48efb08dd770d6c1
+  .agents/skills/statechart/scripts/statechart.ts: sha256:52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6
   .agents/skills/statechart/scripts/test/ConfigOracle.java: sha256:4f3367314f0fc34e39777d40dd31f96451985b77834fd0e925716aa3b169a021
   .agents/skills/statechart/scripts/test/chart.test.ts: sha256:e5c4bb0dcb9bcb570066d427ee768b2eb01aea87aa3bd9136c8e92459f513ae4
   .agents/skills/statechart/scripts/test/charts/Braces.mmd: sha256:dad412ccff506f4ace1b40617bcc2f103ad0372ddc0135ab26535fc488fef8d3
@@ -7921,14 +8844,80 @@ local_deployed_file_hashes:
   .agents/skills/statechart/scripts/test/grid/sany.out: sha256:e42a575f90275de315767d9f46ab0881349ebc53206e191aee57501494a5aba9
   .agents/skills/statechart/scripts/test/java.ts: sha256:4fef906fe1dcfdb98dafbd3ecdae1e82589908529ffc11b6bbdcfb8aef505932
   .agents/skills/statechart/scripts/test/labels.ts: sha256:12c8403517b423ea7af0ed5c5d788ff872f9ba127ca11555ae128076a27a83ca
+  .agents/skills/statechart/scripts/test/lean-attribute.test.ts: sha256:1d47b3c4e09f66a98548466b91dfda90540b278d65ed2563943e6fef0969b74c
+  .agents/skills/statechart/scripts/test/lean-cli.test.ts: sha256:e5b12c3cbb50cf60f8dc2cc90060d3623922ee39b0599062d63443228391b067
+  .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean: sha256:f75965305bf0eae6b2cf25bce77a2cf56a8b2f795a867f051bcdb189ccdb5703
+  .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/expected.exit: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json: sha256:a82340e6f704788191288fd3427e64d72f80ad4402ececfed8c9587fcefb1a52
+  .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/lemmas.mmd: sha256:23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb
+  .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/proof.mmd: sha256:66bc702eb4116daf4333edcf721c8a22d20a552c112edaad0f23a95d55d8b643
+  .agents/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md: sha256:b7b3813baaa966bffe900382ca8a0c19a61166eae798f7a0b0862d152dbc4caa
+  .agents/skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean: sha256:53aae0d03209c54a3d221cb237061f10a0471db462c08714cad9b24039925086
+  .agents/skills/statechart/scripts/test/lean-corpus/Clean/expected.exit: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  .agents/skills/statechart/scripts/test/lean-corpus/Clean/facts.json: sha256:6dc559d07add0d4703001a00825c58301d104ca5e4ea22ff8f33956fde3fa518
+  .agents/skills/statechart/scripts/test/lean-corpus/Clean/lemmas.mmd: sha256:0d62d7ad9d629502ba7754986389338cd33628a6d1600cece882ec7ab3cd6ad1
+  .agents/skills/statechart/scripts/test/lean-corpus/Clean/proof.mmd: sha256:0452d60b29b8392e2b38cf6afbd10654289db3ebb787b8079c1465fa5645c6c8
+  .agents/skills/statechart/scripts/test/lean-corpus/Clean/report.md: sha256:549810aa2bbdfd4ac72ff3b8f549e485e6466fb658a71336e52bd093f5502103
+  .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean: sha256:dadaea4efce31360a86c6b286bbb93056699441441849549ff9d58c1aeb8858b
+  .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/expected.exit: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+  .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json: sha256:a4406ac1604aec18728995821d7e5bea5f6604f819bb8a31d3531a9f2178e709
+  .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/lemmas.mmd: sha256:21b4f82bd00ccfff8ed7732d4ad34b3dc952d105085fc193c43592197e375a90
+  .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/proof.mmd: sha256:64c2568b90949e5a503a228cf747a1684bb2b1b0e00008280b472eefd4ef8c01
+  .agents/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md: sha256:250e861134f2c08c1bf69c1c0e3bb69002ac71c90a1c771d46fed38da0db63f3
+  .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean: sha256:269f41e897aead427f85a963b51d745c660ac2a9820233d60fd2151f563a4919
+  .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/expected.exit: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json: sha256:94b51a4730c819a22ec856b43cc2dbd8dac06c7165b23ead0a1d38b2305a6de7
+  .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/lemmas.mmd: sha256:23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb
+  .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/proof.mmd: sha256:24606913213762943b3f1389da34d84f86a032aeaf452ec0797bcca9aa971d04
+  .agents/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md: sha256:efdf8f59e2de22c6a099f82deeca86e8a5c553011361115b343c2d81e672301d
+  .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean: sha256:d61491532c67098e4034a3c617c6595d0866a61ddd3a6e358ac61eab2170393c
+  .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/expected.exit: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+  .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json: sha256:eea7b072dce25abb07d9123ddf50baed523da2e8c7a1b2f6fb691d6447dd070c
+  .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/lemmas.mmd: sha256:5f0374849709cb115bbf10d3a07f168eefb8a01536c37e2d1c614c281e193e05
+  .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/proof.mmd: sha256:11f365ed65a15db04fe476df46f2916bd4706714e3c58b26382f6a95e4ee9d5c
+  .agents/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md: sha256:7158dfb17ecf56712e4413f950f79911b0cf931fdaa89830de15db54b42d2b91
+  .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean: sha256:f6ea3ac328fc2878a9a9d5faf06ece1efde91cf4f80104d99df6974002e96c59
+  .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/expected.exit: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json: sha256:468fed97e7a0c5227a5f4a0eaf9193d42130033e5bca1b34423354708a6c1ab6
+  .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/lemmas.mmd: sha256:23a26d6f947480d8408932343c091af24158f3ed80f9321ff1483fcb148a0edb
+  .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/proof.mmd: sha256:edbb3aeffbf4ac61006a0185cdd1d957b4e57afdc1174f8cc7d642f6f52fa967
+  .agents/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md: sha256:9af8f3004d42413eecbda96e2637a3eef3ad415c5327d666c3edad8e31f08afd
+  .agents/skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean: sha256:1af31b0a53e7ac75b8cf363cf27ad18818c1ce4e870bd76a1ee2cfe71f01ee2e
+  .agents/skills/statechart/scripts/test/lean-corpus/Mutual/expected.exit: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  .agents/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json: sha256:344a485cf2c17282c61fed675db0b4b417ba90682755919583ce9be942913a6e
+  .agents/skills/statechart/scripts/test/lean-corpus/Mutual/lemmas.mmd: sha256:2f4f33fe078c581a11d0665a5d97c92b324e99356aabdedc2ea0c6c1439af6bf
+  .agents/skills/statechart/scripts/test/lean-corpus/Mutual/proof.mmd: sha256:2bf12895f873e729a699b32e31da8352e2575842c7716c4d8f53514976cf461a
+  .agents/skills/statechart/scripts/test/lean-corpus/Mutual/report.md: sha256:b67d7a57f4809add4d8e33c1e89d76959af42922afcc77a8d3039d33c0c21d09
+  .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean: sha256:54f4b7144282b9a07cd2d789a07b2d3d73219460a03010c5bfbb4920a599665c
+  .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/expected.exit: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+  .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json: sha256:3a78309d07368054e08ee9f975cf9f97e089f85cfe8c963d89232f94ec7ea916
+  .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/lemmas.mmd: sha256:8db6b8334ec1b07b0be9f4c71e0e88cb341a8241f7e7af6538ef1ccd595a8370
+  .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/proof.mmd: sha256:29a5b6c8065a45016cd31746b3ef78b4f07be0e09c2ec7e53b77786664194c98
+  .agents/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md: sha256:a6a5ca2ebb11dd2be54cb411b73eb8c3b355c930a4fc1736e788c54b96d89939
+  .agents/skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean: sha256:755cd2fba4d7c25fba68e83b75273cc84207c11302bb0016b8696adf20163164
+  .agents/skills/statechart/scripts/test/lean-corpus/TermMode/expected.exit: sha256:9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+  .agents/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json: sha256:1dcdf0d00cb9da6cd2a0e01e4e43a2b1548c83f9d89acf1ed94ed7ab1269b8ff
+  .agents/skills/statechart/scripts/test/lean-corpus/TermMode/lemmas.mmd: sha256:8d1d4942fe8908637c9baa8974b1f7b69be1adb20660738f9394f7584639b747
+  .agents/skills/statechart/scripts/test/lean-corpus/TermMode/report.md: sha256:87b39fc5472c2b9dffca1ab99d63291bf2d89bfe1d18d86d3146d2c977ae4143
+  .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean: sha256:badd9631cbeb1444946630c24f55b10427714e7c3068a3714001982d3b9ca499
+  .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/expected.exit: sha256:4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865
+  .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json: sha256:60eab0c02c3ef3b40bfa5c9150bdd3b884319f1cf40078ba237e8c83586d1690
+  .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/lemmas.mmd: sha256:d3bc8088575f93962e55d28c66e0936f4048566e1d855267b635270965a13fd4
+  .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/proof.mmd: sha256:d80609eefe9918bbbdbcde8f2d184c6b599c1ff45d4734e190a1a6d93a1a4fd8
+  .agents/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md: sha256:fcc0e88539c33834c4db59c54851fd92e930f6cf54fe48c3ed4fc62341e4adfe
+  .agents/skills/statechart/scripts/test/lean-deps.test.ts: sha256:9cd77c18d07ef598642835e45542ade78988b206ecdad5520ffda0bc8e78527f
+  .agents/skills/statechart/scripts/test/lean-live.test.ts: sha256:22dbeea6bbfb9c1c14e077d6c41af0e978ac61526157725472fb037c304b0121
+  .agents/skills/statechart/scripts/test/lean-render.test.ts: sha256:7dc81448fcf93cd6d73b65158813f7e964cd0ddb54faa684572ffd6dfe0a8576
+  .agents/skills/statechart/scripts/test/lean-steps.test.ts: sha256:0b69522214bef8a7fc7c40f3db13d8e3764498d0aef2ce85ae11056f29766497
+  .agents/skills/statechart/scripts/test/lean-view.test.ts: sha256:a61ac178d51a68ba70cd1d81e7a8c09416f539c04767df6759037b2d72594443
   .agents/skills/statechart/scripts/test/messages.test.ts: sha256:70dc23d0a9c76e9949f052c8f426d35463a1416aca2457d09de544654d0f5721
-  .agents/skills/statechart/scripts/test/pipeline.test.ts: sha256:0f091c3e6e104fd545e113ad437df8d4856618a775073a37d41050ebf663e479
+  .agents/skills/statechart/scripts/test/pipeline.test.ts: sha256:e2f6bc9809abad6036bf9993ab423150e04a4f6e57d0c9d02bddc6099a316803
   .agents/skills/statechart/scripts/test/plain-tlc.test.ts: sha256:f6b042300e66840809e26ba8fef0c7e2bc8bb6b59f3b910ea65dea176e97bf1c
   .agents/skills/statechart/scripts/test/render.test.ts: sha256:717d36625f0ed5edb5086b9bf1993b79801700f9889b58aa7faa38e3fa0d50a2
   .agents/skills/statechart/scripts/test/tlc-out.test.ts: sha256:8a87d6cf32e7225aa0c8031e61b8a2912d8fbb3847a7ec2cd76e26c14e931478
   .agents/skills/statechart/scripts/test/tlc.ts: sha256:73f5cf9dca5ca55aa65d5b342405e31f6eff858ed2bc2124c3e3fbb328259cca
   .agents/skills/statechart/scripts/tsconfig.json: sha256:6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1
-  .agents/skills/statechart/scripts/worker.ts: sha256:1f18ed5ef806982e05e8a40fc217e88257700b28b63cb4acbd647872f85f782b
+  .agents/skills/statechart/scripts/worker.ts: sha256:9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58
   .agents/skills/swarm/SKILL.md: sha256:f2cba66609b6e51b9ffb400d6c2fdafcb5ae3e1e996747f32429ad268a4982aa
   .agents/skills/tdd/SKILL.md: sha256:a9febb174a229ccbc880bfa311e268776d225f5a3266cfe933cfeabb82998844
   .agents/skills/teach/SKILL.md: sha256:d74dd34b8f46cf8986c26be5b9b0aff3f3602f033708904ee80589a3738dd661
