@@ -31,7 +31,7 @@
           axVersion = "0.1.25";
           sisakulintVersion = "0.4.1";
           depgraphVersion = "0.7.4";
-          nodeVersion = "26.13.1";
+          nodeVersion = "26.15.0";
 
           wazaAssets = {
             x86_64-linux = { name = "waza-linux-amd64"; sha256 = "9865ce51080d005e34db343bda2d63280de864a30f9a95d6c986bf026935b40f"; };
@@ -61,10 +61,10 @@
 
           # Official Node.js builds; hashes are the published SHASUMS256.txt values.
           nodeAssets = {
-            x86_64-linux = { name = "node-v${nodeVersion}-linux-x64.tar.xz"; sha256 = "5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864"; };
-            aarch64-linux = { name = "node-v${nodeVersion}-linux-arm64.tar.xz"; sha256 = "89e1853138db51e8b82d3e98ba9c0d3f2956a28e5e55ea1b7e12d25aae92d5dd"; };
-            x86_64-darwin = { name = "node-v${nodeVersion}-darwin-x64.tar.xz"; sha256 = "2693310b2820f9350d29524f21344e1c623875bab773457d55b2aceb9670716f"; };
-            aarch64-darwin = { name = "node-v${nodeVersion}-darwin-arm64.tar.xz"; sha256 = "af6202f5370a3a5209e85dc543758dfd9f44c8726626a236730cd603a67a8559"; };
+            x86_64-linux = { name = "node-v${nodeVersion}-linux-x64.tar.xz"; sha256 = "8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6"; };
+            aarch64-linux = { name = "node-v${nodeVersion}-linux-arm64.tar.xz"; sha256 = "9e5b85bcf94d014fa1790a3215f9d72974ad5832fa9f9b9459fa01d415fd30af"; };
+            x86_64-darwin = { name = "node-v${nodeVersion}-darwin-x64.tar.xz"; sha256 = "6ea62e191315c53c3151e0e28ea4bf7c170b72872774d34f9d7176b5f411aa22"; };
+            aarch64-darwin = { name = "node-v${nodeVersion}-darwin-arm64.tar.xz"; sha256 = "301ba5407ac685098145d542eebcba79937595064d4b65a57a94321821c2cf1f"; };
           };
 
           pick = name: table:
