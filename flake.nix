@@ -2,12 +2,13 @@
   description = "sbx common environment — tooling (dev shell + pinned CLIs)";
 
   # Everything the repo's builds and hooks need, declared as a flake:
-  #   - the dev toolchain (node, go, gh, curl, jq, lefthook, betterleaks, docker)
+  #   - the dev toolchain (go, gh, curl, jq, lefthook, betterleaks, docker)
   #     comes from nixpkgs and is pinned by flake.lock;
   #   - the CLIs that are not in nixpkgs (waza, ax, sisakulint, depgraph) are packaged here
   #     as fixed-output derivations (release binaries verified by sha256);
-  #   - the images' Node.js is the official nodejs.org build of the newest
-  #     v26 (nixpkgs lags behind the v26 line), packaged the same way.
+  #   - Node.js (both for the images' bundle and devShells.default) is nodejs-official,
+  #     the official nodejs.org build of the newest v26 (nixpkgs lags behind the v26 line),
+  #     packaged the same way (dontFixup = true: works on macOS and FHS Linux such as Ubuntu).
   #
   # Secrets must never go here: the Nix store is world-readable.
 
@@ -199,7 +200,7 @@
         {
           default = pkgs.mkShell {
             packages = with pkgs; [
-              nodejs_24
+              nodejs-official
               go
               git
               gh
