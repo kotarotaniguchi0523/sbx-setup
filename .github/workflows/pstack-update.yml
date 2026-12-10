@@ -24,10 +24,10 @@ permissions: {}
 jobs:
   sync:
     if: ${{ github.ref == 'refs/heads/main' }}
+    environment: hoshuhoo
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write
+      contents: read
+      pull-requests: write # post the verification comment
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -94,11 +94,21 @@ jobs:
         if: ${{ steps.upstream.outputs.changed == 'true' || inputs.force == true }}
         run: node tools/skills-verify.mjs --base origin/main
 
+      - name: HoshuHoo App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.NEON_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NEON_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Open a pull request if 本家 changed
         if: ${{ steps.upstream.outputs.changed == 'true' || inputs.force == true }}
         id: pr
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          token: ${{ steps.app.outputs.token }}
           sign-commits: true
           branch: chore/pstack-upstream
           delete-branch: true
@@ -112,15 +122,6 @@ jobs:
             pstack-opencode/.apm
             pstack-opencode/SOURCE.json
 
-      # Dispatch only checks that are missing or failed at the current PR SHA.
-      # GITHUB_TOKEN-created pull_request runs can remain approval-required.
-      - name: Start CI without maintainer approval
-        if: ${{ steps.pr.outputs.pull-request-number }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
-        run: node tools/dispatch-pr-ci.mjs "$PR_NUMBER" chore/pstack-upstream skills
-
       - name: Post the verification to the pull request
         if: ${{ steps.pr.outputs.pull-request-number }}
         env:
@@ -130,3 +131,12 @@ jobs:
       - name: Gate on critical findings
         if: ${{ steps.upstream.outputs.changed == 'true' || inputs.force == true }}
         run: node tools/skills-verify.mjs --gate
+
+      # The App token (not GITHUB_TOKEN) opens the PR, so its checks start without
+      # maintainer approval; merge once the required `build` passes.
+      - name: Enable auto-merge
+        if: ${{ steps.pr.outputs.pull-request-number }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+        run: gh pr merge "$PR_NUMBER" --auto --squash

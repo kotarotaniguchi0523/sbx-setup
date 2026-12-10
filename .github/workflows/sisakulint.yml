@@ -21,7 +21,7 @@ on:
       - "tools/sisakulint.version"
       - "tools/golang.version"
       - "tools/sisakulint.ignore"
-      - "tools/dispatch-pr-ci*.mjs"
+      - "tools/update-branches*.mjs"
   push:
     branches: [main]
     paths:
@@ -31,7 +31,7 @@ on:
       - "tools/sisakulint.version"
       - "tools/golang.version"
       - "tools/sisakulint.ignore"
-      - "tools/dispatch-pr-ci*.mjs"
+      - "tools/update-branches*.mjs"
   workflow_dispatch:
 
 concurrency:
@@ -57,8 +57,8 @@ jobs:
           node-version: "26"
           check-latest: true
 
-      - name: Test automatic CI routing
-        run: node --test tools/dispatch-pr-ci.test.mjs
+      - name: Test updater workflow shape
+        run: node --test tools/update-branches.test.mjs
 
       # Repo-local sisakulint (installs itself under .tools/). Emits SARIF.
       - name: Generate SARIF

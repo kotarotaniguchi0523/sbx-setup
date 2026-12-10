@@ -411,7 +411,7 @@ lefthook install
 - `.github/workflows/skills-verify.yml` … PR で **skill / lock の差分だけ**を APM 経由で検証し、結果を **PR にコメント**（upsert）。**Changelog 形式**（日付・バージョン・変更・**検出箇所**＝ファイル:行＋パーマリンク）で出力し、誤検知は **`tools/skillspector-baseline.yaml`** で抑制、**残った error のみゲート**
 - `.github/workflows/apm-update.yml` … 毎日 `apm update`（外部 skill の ref を更新）→ 差分検証 → PR
 - `.github/workflows/pstack-update.yml` … 毎日 03:17 UTC に本家 `cursor/plugins` の `pstack/` の tree 変化を検知し PR を作成
-- `renovate.json` … Dependabot alerts 連携（`vulnerabilityAlerts`）／**非メジャーを1PRに集約**／Actions を `GitHub Actions` でまとめ／**毎日実行（同じ更新元の PR は常に最新1本）**／**リリース後3日待ってから PR**（`minimumReleaseAge: "3 days"` + `internalChecksFilter: strict`）。security 修正のみ即時
+- `renovate.json` … Dependabot / OSV alerts 連携（`vulnerabilityAlerts`）／**依存ごとに 1 PR**／**毎日実行（同じ更新元の PR は常に最新1本）**／**リリース後3日待ってから PR**（`minimumReleaseAge: "3 days"` + `internalChecksFilter: strict`）。security 修正は即時／minor・patch・pin・digest と security は必須の `build` が通れば自動マージ（major は手動）
 - base イメージは **digest ピン**。pstack / base / npm / sisakulint / Go / waza / ax / depgraph / repo-knowledge-mcp を追従
 - 署名: コミットは **SSH 署名**（`gpg.format=ssh`）。GitHub の Signing Key に `id_ed25519.pub` を登録すると Verified 表示
 
@@ -453,10 +453,9 @@ lefthook install
 
 ## 自動更新PRのCI
 
-`apm-update` / `pstack-update` / `nix-lock` / `nix-tools-update` は main 上で実行し、署名付きコミットで PR を作成・更新する。
-`tools/dispatch-pr-ci.mjs` は同じコミットの成功済み・実行中の CI を確認し、不足・失敗・承認待ちの場合だけ更新ブランチへ `workflow_dispatch` する。APM・pstack は OpenCode の `build` と差分の `skills-verify`、Nix 更新は全イメージの `build` と `nix` を実行する。PAT や追加シークレットは不要。
-
-GitHub の仕様上、`GITHUB_TOKEN` が作る PR の `pull_request` 実行は承認待ちになることがある。必要なチェックは上記の dispatch で実行するので、その実行のために手動承認する必要はない。表示上の承認待ちもなくすには、PR 作成用の GitHub App トークンが別途必要。
+`apm-update` / `pstack-update` / `nix-lock` / `nix-tools-update` は main 上で実行し、HoshuHoo App のトークンで署名付きコミットの PR を作成・更新して、自動マージを予約する。
+App のトークンで作った PR は `pull_request` のチェックが承認待ち（`action_required`）にならず、必須の `build` が通るとマージされる。APM・pstack は `skills-verify.mjs --gate` が通ったときだけ自動マージを予約する。
+App の秘密鍵は Environment `hoshuhoo`（main だけがデプロイ可能）の Secret `NEON_APP_PRIVATE_KEY`、Client ID は Variable `NEON_APP_CLIENT_ID`。
 
 通常の PR と Renovate PR は `pull_request` で同じ検証を受ける。必須の `build` は全 PR に結果を返し、Docker ビルド自体は変更したイメージだけ実行する。ドキュメントのみならイメージのビルドを省略する。
 詳しい起動条件、定期処理、ルールセットの運用は [CI 運用方針](docs/ci-policy.md) を参照。
