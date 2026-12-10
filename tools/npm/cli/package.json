@@ -9,7 +9,7 @@
   },
   "overrides": {
     "simple-git": "^4.0.1",
-    "@simple-git/argv-parser": "^2.0.1",
+    "@simple-git/argv-parser": "^3.0.0",
     "katex": "^0.19.0"
   },
   "allowScripts": {
