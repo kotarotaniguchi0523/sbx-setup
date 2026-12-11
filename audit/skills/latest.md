@@ -1,6 +1,6 @@
-# Skill security audit · 2026-12-07T04:59Z
+# Skill security audit · 2026-12-11T14:33Z
 
-**Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@ca782ed8b3c2`
+**Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@86f7cdeff476`
 **Scanner** APM external scanner — `apm audit --external skillspector` (offline, deterministic)
 
 ## APM audit (lock-pinned skill set)
@@ -12,8 +12,8 @@
 **Baseline** `tools/skillspector-baseline.yaml` (reviewed false positives)
 
 - `apm audit --external` raw exit: 1 (`0` clean, `1` critical, `2` warning, `3` infrastructure)
-- Suppressed by baseline: 113 / 130
-- Active after baseline: 17 (error 0, warning 9, note 8)
+- Suppressed by baseline: 133 / 151
+- Active after baseline: 18 (error 0, warning 10, note 8)
 - Effective exit: 2 (`0` clean, `1` critical, `2` warning)
 
 | Level | Rule | Count |
@@ -25,6 +25,7 @@
 | `warning` | `apm/hidden-unicode/skillspector/AE4` | 1 |
 | `warning` | `apm/hidden-unicode/skillspector/AST4` | 1 |
 | `warning` | `apm/hidden-unicode/skillspector/EA4` | 1 |
+| `warning` | `apm/hidden-unicode/skillspector/P9` | 1 |
 
 ### Details
 
@@ -34,14 +35,15 @@
 | warning | apm/hidden-unicode/skillspector/RA2 | poteto-mode/SKILL.md:41 |
 | note | apm/hidden-unicode/skillspector/SC1 | poteto-mode/scripts/package.json:13 |
 | note | apm/hidden-unicode/skillspector/SC1 | poteto-mode/scripts/package.json:14 |
-| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/authentication.md:325 |
+| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/authentication.md:369 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/governance.md:79 |
-| warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:907 |
-| warning | apm/hidden-unicode/skillspector/AST4 | yomiyasu/scripts/yomiyasu_check.py:1521 |
-| warning | apm/hidden-unicode/skillspector/EA4 | yomiyasu/scripts/yomiyasu_check.py:5087 |
-| warning | apm/hidden-unicode/skillspector/RA2 | yomiyasu/scripts/yomiyasu_check.py:5569 |
-| note | apm/hidden-unicode/skillspector/AST7 | yomiyasu/scripts/yomiyasu_check.py:5130 |
-| note | apm/hidden-unicode/skillspector/AST7 | yomiyasu/scripts/yomiyasu_check.py:5574 |
+| warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:915 |
+| warning | apm/hidden-unicode/skillspector/AST4 | yomiyasu/scripts/yomiyasu_check.py:1544 |
+| warning | apm/hidden-unicode/skillspector/P9 | yomiyasu/scripts/yomiyasu_check.py:4780 |
+| warning | apm/hidden-unicode/skillspector/EA4 | yomiyasu/scripts/yomiyasu_check.py:5277 |
+| warning | apm/hidden-unicode/skillspector/RA2 | yomiyasu/scripts/yomiyasu_check.py:5759 |
+| note | apm/hidden-unicode/skillspector/AST7 | yomiyasu/scripts/yomiyasu_check.py:5320 |
+| note | apm/hidden-unicode/skillspector/AST7 | yomiyasu/scripts/yomiyasu_check.py:5764 |
 | warning | apm/hidden-unicode/skillspector/AE4 | yomiyasu/scripts/yomiyasu_diff.py:1 |
 | note | apm/hidden-unicode/skillspector/AST7 | yomiyasu/scripts/yomiyasu_diff.py:153 |
 | note | apm/hidden-unicode/skillspector/AST7 | yomiyasu/scripts/yomiyasu_diff.py:154 |
