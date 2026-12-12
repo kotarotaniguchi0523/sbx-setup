@@ -21,7 +21,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseBaseline, splitFindings } from "./skillspector-baseline.mjs";
+import { mergeSarifRuns, parseBaseline, splitFindings } from "./skillspector-baseline.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT = "pstack-opencode";
@@ -272,11 +272,12 @@ function verify() {
       rmSync(batchSarif, { force: true });
     }
   }
+  const consolidatedRuns = mergeSarifRuns(mergedRuns);
   if (sarifValid && scannedCount === staged.length) {
     writeFileSync(SARIF_OUT, JSON.stringify({
       $schema: "https://json.schemastore.org/sarif-2.1.0.json",
       version: "2.1.0",
-      runs: mergedRuns,
+      runs: consolidatedRuns,
     }, null, 2) + "\n");
   } else {
     sarifValid = false;
@@ -284,7 +285,7 @@ function verify() {
     log(auditError);
     exitCode = 3;
   }
-  const results = mergedRuns.flatMap((r) => r.results || []);
+  const results = consolidatedRuns.flatMap((r) => r.results || []);
 
   // Extract findings with their location, then apply the baseline: a matching
   // finding is reported under "Suppressed (baseline)" and never gates.
