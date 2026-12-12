@@ -28,17 +28,17 @@
         let
           system = final.stdenv.hostPlatform.system;
 
-          wazaVersion = "0.42.4";
+          wazaVersion = "0.42.5";
           axVersion = "0.1.25";
           sisakulintVersion = "0.4.5";
           depgraphVersion = "0.7.6";
           nodeVersion = "26.15.0";
 
           wazaAssets = {
-            x86_64-linux = { name = "waza-linux-amd64"; sha256 = "ef09988015bd369a0cac8e12d15deb1a2c2109700b07b6e89513338a2c911e40"; };
-            aarch64-linux = { name = "waza-linux-arm64"; sha256 = "fa76bf15e0f776bf79830b7f415fb13d6d6465eaaa429a898aa78454c5cf06fe"; };
-            x86_64-darwin = { name = "waza-darwin-amd64"; sha256 = "bcedc54dc9515632129f0eb5c002f75472db3a9760925b6284b41effa7809c52"; };
-            aarch64-darwin = { name = "waza-darwin-arm64"; sha256 = "da4d84b23f05faa33d9b9b8a921c2794ba813a9a40097512f38c93a25b2707ad"; };
+            x86_64-linux = { name = "waza-linux-amd64"; sha256 = "4679cef81e832848d4a7150cb789d293a9270f8d08135805b265ba0632a3d716"; };
+            aarch64-linux = { name = "waza-linux-arm64"; sha256 = "658c7caf8d3181fd1bd160a90fc6f32f438afc851ed071445b1ac4585079e8dc"; };
+            x86_64-darwin = { name = "waza-darwin-amd64"; sha256 = "49946908300d1dc204bc35d062575e6baee2370ade0e52fa409c0fc78ede2e78"; };
+            aarch64-darwin = { name = "waza-darwin-arm64"; sha256 = "05e304ebcb5d345c4734f806ab0b6aac23103df334d410ca38140abd6703d401"; };
           };
           axAssets = {
             x86_64-linux = { name = "ax-linux-x64"; sha256 = "6e72297182074038a202d94e1cca9d61e8908d8a4fd5206b3c25ab91957cae2f"; };
