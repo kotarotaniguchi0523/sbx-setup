@@ -85,3 +85,102 @@ export function filterSarif(sarif, entries) {
     })),
   };
 }
+
+// Merge multiple SARIF runs that share the same tool driver name and
+// automationDetails.id into a single run per (tool, category) pair.
+// GitHub Code Scanning rejects SARIF files containing multiple runs with
+// the same tool and category.
+export function mergeSarifRuns(runs) {
+  const byKey = new Map();
+  for (const run of runs || []) {
+    const toolName = run?.tool?.driver?.name || "";
+    const automationId = run?.automationDetails?.id || "";
+    const key = `${toolName}\u0000${automationId}`;
+
+    let state = byKey.get(key);
+    if (!state) {
+      const driver = run?.tool?.driver ? { ...run.tool.driver } : { name: toolName };
+      delete driver.rules;
+      const merged = {
+        ...run,
+        tool: { ...(run?.tool || {}), driver },
+        results: [],
+      };
+      delete merged.artifacts;
+      delete merged.invocations;
+      state = {
+        run: merged,
+        rules: [],
+        ruleById: new Map(),
+        artifacts: [],
+        artifactByUri: new Map(),
+        invocations: [],
+      };
+      byKey.set(key, state);
+    }
+
+    const ruleIndexMap = new Map();
+    const inRules = run?.tool?.driver?.rules || [];
+    for (let i = 0; i < inRules.length; i++) {
+      const rule = inRules[i];
+      const id = rule?.id;
+      if (id != null && state.ruleById.has(id)) {
+        ruleIndexMap.set(i, state.ruleById.get(id));
+      } else {
+        const idx = state.rules.length;
+        state.rules.push({ ...rule });
+        if (id != null) state.ruleById.set(id, idx);
+        ruleIndexMap.set(i, idx);
+      }
+    }
+
+    const artifactIndexMap = new Map();
+    const inArtifacts = run?.artifacts || [];
+    for (let i = 0; i < inArtifacts.length; i++) {
+      const artifact = inArtifacts[i];
+      const uri = artifact?.location?.uri;
+      if (uri != null && state.artifactByUri.has(uri)) {
+        artifactIndexMap.set(i, state.artifactByUri.get(uri));
+      } else {
+        const idx = state.artifacts.length;
+        state.artifacts.push({ ...artifact });
+        if (uri != null) state.artifactByUri.set(uri, idx);
+        artifactIndexMap.set(i, idx);
+      }
+    }
+
+    if (Array.isArray(run?.invocations)) {
+      state.invocations.push(...run.invocations);
+    }
+
+    for (const result of run?.results || []) {
+      const cloned = { ...result };
+      if (typeof cloned.ruleIndex === "number" && ruleIndexMap.has(cloned.ruleIndex)) {
+        cloned.ruleIndex = ruleIndexMap.get(cloned.ruleIndex);
+      }
+      if (Array.isArray(cloned.locations) && artifactIndexMap.size > 0) {
+        cloned.locations = cloned.locations.map((loc) => {
+          const al = loc?.physicalLocation?.artifactLocation;
+          if (al && typeof al.index === "number" && artifactIndexMap.has(al.index)) {
+            return {
+              ...loc,
+              physicalLocation: {
+                ...loc.physicalLocation,
+                artifactLocation: { ...al, index: artifactIndexMap.get(al.index) },
+              },
+            };
+          }
+          return loc;
+        });
+      }
+      state.run.results.push(cloned);
+    }
+  }
+
+  return [...byKey.values()].map(({ run, rules, artifacts, invocations }) => {
+    if (rules.length > 0) run.tool.driver.rules = rules;
+    if (artifacts.length > 0) run.artifacts = artifacts;
+    if (invocations.length > 0) run.invocations = invocations;
+    return run;
+  });
+}
