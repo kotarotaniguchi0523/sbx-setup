@@ -1,4 +1,4 @@
-# Skill security audit · 2026-12-13T12:50Z
+# Skill security audit · 2026-12-14T13:31Z
 
 **Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@86f7cdeff476`
 **Scanner** APM external scanner — `apm audit --external skillspector` (offline, deterministic)
@@ -12,7 +12,7 @@
 **Baseline** `tools/skillspector-baseline.yaml` (reviewed false positives)
 
 - `apm audit --external` raw exit: 1 (`0` clean, `1` critical, `2` warning, `3` infrastructure)
-- Suppressed by baseline: 134 / 154
+- Suppressed by baseline: 135 / 155
 - Active after baseline: 20 (error 0, warning 12, note 8)
 - Effective exit: 2 (`0` clean, `1` critical, `2` warning)
 
