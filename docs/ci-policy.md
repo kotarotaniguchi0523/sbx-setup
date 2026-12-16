@@ -29,7 +29,7 @@ schedule は変更パスのフィルターと組み合わせられないため�
 | skills-audit | 月曜 00:00 | APM で固定したスキル群を専用の一時ディレクトリで全件監査。Issue・監査ブランチ・Code Scanning に報告 |
 | nix-lock | 手動のみ | flake.lock だけ生成・更新。通常の定期更新は Renovate が担当 |
 
-Renovate も `schedule:daily`（毎日）で動く。更新系は毎日、監査（skills-audit）だけ週次。
+Renovate は時間帯を縛らず、実行のたびに PR を作る（1時間に作る PR・同時に開く PR はそれぞれ最大10本。`prHourlyLimit` / `prConcurrentLimit`）。更新系は毎日、監査（skills-audit）だけ週次。
 
 ### 更新 PR は更新元ごとに常に最新の 1 本
 
