@@ -411,7 +411,7 @@ lefthook install
 - `.github/workflows/skills-verify.yml` … PR で **skill / lock の差分だけ**を APM 経由で検証し、結果を **PR にコメント**（upsert）。**Changelog 形式**（日付・バージョン・変更・**検出箇所**＝ファイル:行＋パーマリンク）で出力し、誤検知は **`tools/skillspector-baseline.yaml`** で抑制、**残った error のみゲート**
 - `.github/workflows/apm-update.yml` … 毎日 `apm update`（外部 skill の ref を更新）→ 差分検証 → PR
 - `.github/workflows/pstack-update.yml` … 毎日 03:17 UTC に本家 `cursor/plugins` の `pstack/` の tree 変化を検知し PR を作成
-- `renovate.json` … Dependabot / OSV alerts 連携（`vulnerabilityAlerts`）／**依存ごとに 1 PR**／**時間帯の制限なし（同じ更新元の PR は常に最新1本。1時間に作る PR・同時に開く PR は最大10本）**／**リリース後3日待ってから PR**（`minimumReleaseAge: "3 days"` + `internalChecksFilter: strict`）。security 修正は即時／minor・patch・pin・digest と security は必須の `build` が通れば自動マージ（major は手動）
+- `renovate.json` … Dependabot / OSV alerts 連携（`vulnerabilityAlerts`）／**依存ごとに 1 PR**／**時間帯の制限なし（同じ更新元の PR は常に最新1本。1時間に作る PR・同時に開く PR は最大10本）**／**リリース後1日待ってから PR**（`minimumReleaseAge: "1 day"` + `internalChecksFilter: strict`）。security 修正は即時／minor・patch・pin・digest と security は必須の `build` が通れば自動マージ（major は手動）
 - base イメージは **digest ピン**。pstack / base / npm / sisakulint / Go / waza / ax / depgraph / repo-knowledge-mcp を追従
 - 署名: コミットは **SSH 署名**（`gpg.format=ssh`）。GitHub の Signing Key に `id_ed25519.pub` を登録すると Verified 表示
 

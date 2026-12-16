@@ -70,7 +70,7 @@
      `uv` は nixpkgs（`pkgs.uv`）へ、`mise` / `pnpm` はベンダー公式イメージ
      （`jdxcode/mise` / `ghcr.io/pnpm/pnpm`）の単体バイナリへ寄せる。
 2. base イメージは **digest ピン**（済）。その上に Nix 由来の固定物を重ねる。
-3. **Renovate の追従対象に `flake.lock`（nixpkgs）が加わる**（3日待ちも適用）。
+3. **Renovate の追従対象に `flake.lock`（nixpkgs）が加わる**（1日待ちも適用）。
 4. **CI**: `build` は「Nix ビルド → イメージ取り込み」に変わる。`nix.yml` で先に検証。
 5. ビルド時間/キャッシュ: Nix store キャッシュ（Cachix 等）を併用すると速い。
 
