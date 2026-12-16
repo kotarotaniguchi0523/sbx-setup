@@ -4,4 +4,4 @@
 # sandbox you can also bump ahead with `mise upgrade codex agy`.
 [tools]
 codex = "0.177.4"
-agy = "1.5.30"
+agy = "1.5.31"
