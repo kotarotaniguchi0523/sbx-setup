@@ -19,7 +19,7 @@ dependencies:
 - repo_url: microsoft/apm
   name: apm-usage
   host: github.com
-  resolved_commit: 6bc5a94b5f318150790bffdc899bb7bb56ff247c
+  resolved_commit: 8ed0aa2b6abc4535c4d8642d7351670de1de26a1
   version: unknown
   virtual_path: packages/apm-guide/.apm/skills/apm-usage
   is_virtual: true
@@ -38,18 +38,18 @@ dependencies:
   deployed_file_hashes:
     .agents/skills/apm-usage/SKILL.md: sha256:87f7b5f4d542a724aaffa44d3843d18d41cb6542f10fb0901cdd4236cd36f025
     .agents/skills/apm-usage/authentication.md: sha256:7dcfe194427bd880f0264acc71e9223c059d34564e81885372de09bcfba6f355
-    .agents/skills/apm-usage/commands.md: sha256:f9e16400f1dcb10bab31699364940f4ba5d7bb31dd6c91c000b5385fcb4d03ac
-    .agents/skills/apm-usage/dependencies.md: sha256:26270348ca180465d7d5376c60a1698d73eab70161f903e27c2d4316ec73116b
-    .agents/skills/apm-usage/governance.md: sha256:7977c095431a0a1a54aa31e9974422c8877aada7aa5f18deaabbe253dc80110c
+    .agents/skills/apm-usage/commands.md: sha256:d6fba6912bdfba670ee98bbb21bc1bb393e8cb81a50cd45a3f14c8912e083830
+    .agents/skills/apm-usage/dependencies.md: sha256:e9d63c7ac243f78efce4fc1e0ae733b4b563721cbdc0cd0be311b840ec1d6260
+    .agents/skills/apm-usage/governance.md: sha256:227a869a35c0bcab7fc4ee2db8c45c0fddab45cc8c0b3f0b29e192d0a704565d
     .agents/skills/apm-usage/installation.md: sha256:a8d33ceeb41626d809ed07e0cdd16ba74f0510b5842bab64b7f6dc3e3fdb1057
     .agents/skills/apm-usage/package-authoring.md: sha256:810ea0e3e4ceaf9f2f8200d015aed57a8c1dd52858184e5cb8ae2366279e6f3f
     .agents/skills/apm-usage/troubleshooting.md: sha256:8ccdb12268da67f484706f825f7b5ae8fdb9bc9960defdf4212093d480b36313
     .agents/skills/apm-usage/workflow.md: sha256:3d93010b0968a860a8535035606cdc5ae6c78d84f9b7165c78038056e4328858
-  content_hash: sha256:9601cd8c2d617fb3c2a9619607fc1ba692082c39a22ee4b21f7caeda5b44d61e
+  content_hash: sha256:ea9f334bcac8db7a6a6811143dc43682340fdce357e8ee36634bb111d771970e
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: 9b0fb7f3ad9ac66ed5cd23b65f076c44ac056b0c
+  resolved_commit: 697d9cb264da8fc7e761a6c25a5356961e84822f
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -88,7 +88,7 @@ dependencies:
     .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml: sha256:0f561216937a8c40049bdcf30345fee5d1d45496a7004464169b3b1962328cc5
     .agents/skills/waza-talk/tests/trigger_tests.yaml: sha256:2d0dc65824dda019fcde1c70ccc1aa63c6450022d7f5d9e7cbfb657faf00f9dc
     .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
-  content_hash: sha256:76b9f4e8762acf0698a1fc89a4d2077d3d62c46659873ccf6c4eb1bc0005bfbe
+  content_hash: sha256:e85abc9bc215d71db9dce20c7dacb5e6d883592e9cea06b8177bb0a81844b96c
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
@@ -6686,7 +6686,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:f9e16400f1dcb10bab31699364940f4ba5d7bb31dd6c91c000b5385fcb4d03ac
+  content_hash: sha256:d6fba6912bdfba670ee98bbb21bc1bb393e8cb81a50cd45a3f14c8912e083830
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/dependencies.md
@@ -6695,7 +6695,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:26270348ca180465d7d5376c60a1698d73eab70161f903e27c2d4316ec73116b
+  content_hash: sha256:e9d63c7ac243f78efce4fc1e0ae733b4b563721cbdc0cd0be311b840ec1d6260
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/governance.md
@@ -6704,7 +6704,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:7977c095431a0a1a54aa31e9974422c8877aada7aa5f18deaabbe253dc80110c
+  content_hash: sha256:227a869a35c0bcab7fc4ee2db8c45c0fddab45cc8c0b3f0b29e192d0a704565d
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/installation.md
