@@ -1,4 +1,4 @@
-# Skill security audit · 2026-12-17T05:28Z
+# Skill security audit · 2026-12-18T04:52Z
 
 **Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@86f7cdeff476`
 **Scanner** APM external scanner — `apm audit --external skillspector` (offline, deterministic)
@@ -12,7 +12,7 @@
 **Baseline** `tools/skillspector-baseline.yaml` (reviewed false positives)
 
 - `apm audit --external` raw exit: 1 (`0` clean, `1` critical, `2` warning, `3` infrastructure)
-- Suppressed by baseline: 137 / 159
+- Suppressed by baseline: 113 / 135
 - Active after baseline: 22 (error 0, warning 14, note 8)
 - Effective exit: 2 (`0` clean, `1` critical, `2` warning)
 
@@ -37,12 +37,12 @@
 | note | apm/hidden-unicode/skillspector/SC1 | poteto-mode/scripts/package.json:13 |
 | note | apm/hidden-unicode/skillspector/SC1 | poteto-mode/scripts/package.json:14 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/authentication.md:388 |
-| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/governance.md:105 |
+| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/governance.md:115 |
 | warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/package-authoring.md:13 |
-| warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:946 |
+| warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:957 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:53 |
-| warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/dependencies.md:272 |
-| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:437 |
+| warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/dependencies.md:282 |
+| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:448 |
 | warning | apm/hidden-unicode/skillspector/AST4 | yomiyasu/scripts/yomiyasu_check.py:1544 |
 | warning | apm/hidden-unicode/skillspector/P9 | yomiyasu/scripts/yomiyasu_check.py:4780 |
 | warning | apm/hidden-unicode/skillspector/EA4 | yomiyasu/scripts/yomiyasu_check.py:5277 |
