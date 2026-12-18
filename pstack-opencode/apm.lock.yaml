@@ -19,7 +19,7 @@ dependencies:
 - repo_url: microsoft/apm
   name: apm-usage
   host: github.com
-  resolved_commit: 8ed0aa2b6abc4535c4d8642d7351670de1de26a1
+  resolved_commit: bac70da2c267a13540e36a961e76d47be1071051
   version: unknown
   virtual_path: packages/apm-guide/.apm/skills/apm-usage
   is_virtual: true
@@ -38,18 +38,18 @@ dependencies:
   deployed_file_hashes:
     .agents/skills/apm-usage/SKILL.md: sha256:87f7b5f4d542a724aaffa44d3843d18d41cb6542f10fb0901cdd4236cd36f025
     .agents/skills/apm-usage/authentication.md: sha256:7dcfe194427bd880f0264acc71e9223c059d34564e81885372de09bcfba6f355
-    .agents/skills/apm-usage/commands.md: sha256:d6fba6912bdfba670ee98bbb21bc1bb393e8cb81a50cd45a3f14c8912e083830
-    .agents/skills/apm-usage/dependencies.md: sha256:e9d63c7ac243f78efce4fc1e0ae733b4b563721cbdc0cd0be311b840ec1d6260
-    .agents/skills/apm-usage/governance.md: sha256:227a869a35c0bcab7fc4ee2db8c45c0fddab45cc8c0b3f0b29e192d0a704565d
+    .agents/skills/apm-usage/commands.md: sha256:6baeadef598c7b3f80c3d9684f68d3f0628622801082ee2608e032b515345b04
+    .agents/skills/apm-usage/dependencies.md: sha256:081476d1971329e6602a62d4b267c745b9656337bda5da97df8d524de8b841cb
+    .agents/skills/apm-usage/governance.md: sha256:da87665888b1543e6cd9bf542f90959e398eda409121b3e6276b10933fde38b4
     .agents/skills/apm-usage/installation.md: sha256:a8d33ceeb41626d809ed07e0cdd16ba74f0510b5842bab64b7f6dc3e3fdb1057
-    .agents/skills/apm-usage/package-authoring.md: sha256:810ea0e3e4ceaf9f2f8200d015aed57a8c1dd52858184e5cb8ae2366279e6f3f
+    .agents/skills/apm-usage/package-authoring.md: sha256:f1b8324482bf4a484883d95976783b6a48ccfa1b90029d1034f7022d5398badb
     .agents/skills/apm-usage/troubleshooting.md: sha256:8ccdb12268da67f484706f825f7b5ae8fdb9bc9960defdf4212093d480b36313
     .agents/skills/apm-usage/workflow.md: sha256:3d93010b0968a860a8535035606cdc5ae6c78d84f9b7165c78038056e4328858
-  content_hash: sha256:ea9f334bcac8db7a6a6811143dc43682340fdce357e8ee36634bb111d771970e
+  content_hash: sha256:ff96fa6c5cc01dc3e143103f372d481ee26f4bba4c152593993316ed0b2fd868
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: 697d9cb264da8fc7e761a6c25a5356961e84822f
+  resolved_commit: 5b634209d363f88c4bb74be71eeb17d5286888dd
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -88,7 +88,7 @@ dependencies:
     .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml: sha256:0f561216937a8c40049bdcf30345fee5d1d45496a7004464169b3b1962328cc5
     .agents/skills/waza-talk/tests/trigger_tests.yaml: sha256:2d0dc65824dda019fcde1c70ccc1aa63c6450022d7f5d9e7cbfb657faf00f9dc
     .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
-  content_hash: sha256:e85abc9bc215d71db9dce20c7dacb5e6d883592e9cea06b8177bb0a81844b96c
+  content_hash: sha256:ff9924bdb67088f0a06726440f4cec99e15d300c9ae9c9c6fa0939786407f1a2
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
@@ -6686,7 +6686,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:d6fba6912bdfba670ee98bbb21bc1bb393e8cb81a50cd45a3f14c8912e083830
+  content_hash: sha256:6baeadef598c7b3f80c3d9684f68d3f0628622801082ee2608e032b515345b04
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/dependencies.md
@@ -6695,7 +6695,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:e9d63c7ac243f78efce4fc1e0ae733b4b563721cbdc0cd0be311b840ec1d6260
+  content_hash: sha256:081476d1971329e6602a62d4b267c745b9656337bda5da97df8d524de8b841cb
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/governance.md
@@ -6704,7 +6704,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:227a869a35c0bcab7fc4ee2db8c45c0fddab45cc8c0b3f0b29e192d0a704565d
+  content_hash: sha256:da87665888b1543e6cd9bf542f90959e398eda409121b3e6276b10933fde38b4
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/installation.md
@@ -6722,7 +6722,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:810ea0e3e4ceaf9f2f8200d015aed57a8c1dd52858184e5cb8ae2366279e6f3f
+  content_hash: sha256:f1b8324482bf4a484883d95976783b6a48ccfa1b90029d1034f7022d5398badb
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/troubleshooting.md
