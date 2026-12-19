@@ -1,4 +1,4 @@
-# Skill security audit · 2026-12-18T04:52Z
+# Skill security audit · 2026-12-19T04:47Z
 
 **Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@86f7cdeff476`
 **Scanner** APM external scanner — `apm audit --external skillspector` (offline, deterministic)
@@ -37,7 +37,7 @@
 | note | apm/hidden-unicode/skillspector/SC1 | poteto-mode/scripts/package.json:13 |
 | note | apm/hidden-unicode/skillspector/SC1 | poteto-mode/scripts/package.json:14 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/authentication.md:388 |
-| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/governance.md:115 |
+| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/governance.md:126 |
 | warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/package-authoring.md:13 |
 | warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:957 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:53 |
