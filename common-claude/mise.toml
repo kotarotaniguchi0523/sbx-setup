@@ -3,5 +3,5 @@
 # Renovate's mise manager keeps these versions current; inside a running
 # sandbox you can also bump ahead with `mise upgrade codex agy`.
 [tools]
-codex = "0.178.0"
+codex = "0.179.0"
 agy = "1.6.0"
