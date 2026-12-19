@@ -42,7 +42,7 @@ RUN set -eux; \
 #   jdxcode/mise      -> /usr/local/bin/mise
 #   ghcr.io/pnpm/pnpm -> /opt/pnpm/pnpm, symlinked onto PATH so the PNPM_CONFIG_*
 #                        wrapper below can rewrite that symlink into a shim.
-COPY --from=jdxcode/mise:2026.12.11@sha256:53d2c010d0adade3ffe053b1260c06e2718b151a8a36aacf3c1c85d46210d515 /usr/local/bin/mise /usr/local/bin/mise
+COPY --from=jdxcode/mise:2026.12.12@sha256:3119e488a7f5f3b7eee6d31dda8ce7f78709bdc3c84c17619ee8c9dbcc59cd3e /usr/local/bin/mise /usr/local/bin/mise
 COPY --from=ghcr.io/pnpm/pnpm:12.29.0@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c /opt/pnpm/pnpm /opt/pnpm/pnpm
 RUN ln -sf /opt/pnpm/pnpm /usr/local/bin/pnpm
 
