@@ -19,7 +19,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeSarifRuns, parseBaseline, splitFindings } from "./skillspector-baseline.mjs";
 
@@ -53,6 +53,83 @@ const run = (cmd, args, cwd = ROOT) =>
 
 const listDirs = (dir) =>
   existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : [];
+
+function countFiles(dir) {
+  if (!existsSync(dir)) return 0;
+  let total = 0;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) total += countFiles(p);
+    else total += 1;
+  }
+  return total;
+}
+
+// Group skills into batches bounded by both skill count and total file count
+// so large skills (e.g. dozens of reference/script files) are scanned alone
+// rather than pushing a multi-skill batch past APM's 300s scanner timeout.
+export function planBatches(names, fileCounts = new Map(), { maxSkills = 5, maxFiles = 25 } = {}) {
+  const groups = [];
+  let current = [];
+  let currentFiles = 0;
+  for (const name of names) {
+    const files = Math.max(1, Number(fileCounts.get(name) ?? 1));
+    if (current.length > 0 && (current.length >= maxSkills || currentFiles + files > maxFiles)) {
+      groups.push(current);
+      current = [];
+      currentFiles = 0;
+    }
+    current.push(name);
+    currentFiles += files;
+  }
+  if (current.length > 0) groups.push(current);
+  return groups;
+}
+
+export function isTimeoutOutput(output) {
+  return /\btimed out\b|\btimeout\b/i.test(String(output || ""));
+}
+
+// Run planned batches and bisect any multi-skill batch that hits the scanner
+// timeout so every skill is still audited without dropping findings.
+export function runBatches(initialGroups, runBatch, { logFn = log } = {}) {
+  const queue = initialGroups.map((g) => [...g]);
+  const mergedRuns = [];
+  let sarifValid = true;
+  let exitCode = 0;
+  let scannedCount = 0;
+  let auditError = "";
+  let batchCount = 0;
+
+  while (queue.length > 0) {
+    const names = queue.shift();
+    batchCount += 1;
+    logFn(`batch ${batchCount}/${batchCount + queue.length}: ${names.join(", ")}`);
+    const res = runBatch(names, batchCount - 1);
+    if (res.timedOut && names.length > 1) {
+      const mid = Math.ceil(names.length / 2);
+      const left = names.slice(0, mid);
+      const right = names.slice(mid);
+      logFn(`batch ${batchCount} timed out (${names.join(", ")}); splitting into [${left.join(", ")}] and [${right.join(", ")}]`);
+      queue.unshift(left, right);
+      continue;
+    }
+    if (!res.ok) {
+      exitCode = 3;
+      auditError = res.error || `batch ${batchCount} (${names.join(", ")}) failed`;
+      logFn(auditError);
+      sarifValid = false;
+      break;
+    }
+    if (res.code === 1) exitCode = 1;
+    else if (res.code === 2 && exitCode === 0) exitCode = 2;
+    mergedRuns.push(...res.runs);
+    scannedCount += names.length;
+    logFn(`batch ${batchCount} complete (exit=${res.code})`);
+  }
+
+  return { mergedRuns, sarifValid, exitCode, scannedCount, auditError, batchCount };
+}
 
 // Names of the pstack skills declared in the repo. Anything deployed that is
 // not in this set comes from an external package.
@@ -204,74 +281,61 @@ function verify() {
   }
 
   // APM's SkillSpector adapter imposes a fixed 300s timeout on each
-  // subprocess, so an audit of all ~50 installed skills can fail even when
-  // the scanner is correctly installed. Split the stage into independent,
-  // bounded batches and merge their SARIF runs without dropping findings.
+  // subprocess, so an audit of all ~50 installed skills (or a batch pairing a
+  // large multi-file skill with others) can time out even when the scanner is
+  // healthy. Plan file-bounded batches and bisect any multi-skill batch that
+  // still hits the timeout, merging SARIF runs without dropping findings.
   run("apm", ["experimental", "enable", "external-scanners"]);
   rmSync(SARIF_OUT, { force: true });
-  const batchSize = 5;
-  const groups = [];
-  for (let i = 0; i < staged.length; i += batchSize) groups.push(staged.slice(i, i + batchSize));
-  log(`auditing ${staged.length} skills in ${groups.length} batches of at most ${batchSize}`);
+  const fileCounts = new Map(staged.map((name) => [name, countFiles(join(STAGE, name))]));
+  const groups = planBatches(staged, fileCounts);
+  log(`auditing ${staged.length} skills in ${groups.length} planned batch(es)`);
 
-  const mergedRuns = [];
-  let sarifValid = true;
-  let exitCode = 0;
-  let scannedCount = 0;
-  let auditError = "";
-  for (const [i, names] of groups.entries()) {
-    const batchRoot = join(tmpdir(), `skills-verify-batch-${process.pid}-${i}`);
-    const batchSarif = join(CACHE, `apm-audit-batch-${i}.sarif`);
-    rmSync(batchRoot, { recursive: true, force: true });
-    rmSync(batchSarif, { force: true });
-    mkdirSync(batchRoot, { recursive: true });
-    try {
-      for (const name of names) cpSync(join(STAGE, name), join(batchRoot, name), { recursive: true });
-      log(`batch ${i + 1}/${groups.length}: ${names.join(", ")}`);
-      const audit = spawnSync(
-        "apm",
-        ["audit", "--external", "skillspector", "--no-external-llm", "--format", "sarif", "--output", batchSarif],
-        { cwd: batchRoot, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
-      );
-      const code = audit.status;
-      if (code === null || ![0, 1, 2].includes(code) || audit.error) {
-        exitCode = 3;
-        auditError = `batch ${i + 1} (${names.join(", ")}) failed: ${audit.error?.message || `exit ${code}`}`;
-        // APM redacts scanner error messages, but subprocess streams were
-        // previously discarded and masked the underlying timeout.
-        for (const output of [audit.stderr, audit.stdout]) {
-          if (output?.trim()) log(output.trim().slice(-5000));
-        }
-        log(auditError);
-        sarifValid = false;
-        break;
-      }
-      if (code === 1) exitCode = 1;
-      else if (code === 2 && exitCode === 0) exitCode = 2;
-      if (!existsSync(batchSarif)) {
-        auditError = `batch ${i + 1} produced no SARIF`;
-        sarifValid = false;
-        break;
-      }
-      let document;
-      try {
-        document = JSON.parse(readFileSync(batchSarif, "utf8"));
-        if (document.version !== "2.1.0" || !Array.isArray(document.runs)) {
-          throw new Error("invalid SARIF 2.1.0 document");
-        }
-      } catch (err) {
-        auditError = `batch ${i + 1}: ${err.message}`;
-        sarifValid = false;
-        break;
-      }
-      mergedRuns.push(...document.runs);
-      scannedCount += names.length;
-      log(`batch ${i + 1} complete (exit=${code})`);
-    } finally {
+  let { mergedRuns, sarifValid, exitCode, scannedCount, auditError, batchCount } = runBatches(
+    groups,
+    (names, idx) => {
+      const batchRoot = join(tmpdir(), `skills-verify-batch-${process.pid}-${idx}`);
+      const batchSarif = join(CACHE, `apm-audit-batch-${idx}.sarif`);
       rmSync(batchRoot, { recursive: true, force: true });
       rmSync(batchSarif, { force: true });
-    }
-  }
+      mkdirSync(batchRoot, { recursive: true });
+      try {
+        for (const name of names) cpSync(join(STAGE, name), join(batchRoot, name), { recursive: true });
+        const audit = spawnSync(
+          "apm",
+          ["audit", "--external", "skillspector", "--no-external-llm", "--format", "sarif", "--output", batchSarif],
+          { cwd: batchRoot, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
+        );
+        const code = audit.status;
+        if (code === null || ![0, 1, 2].includes(code) || audit.error) {
+          const combined = [audit.stderr, audit.stdout].filter(Boolean).join("\n");
+          for (const output of [audit.stderr, audit.stdout]) {
+            if (output?.trim()) log(output.trim().slice(-5000));
+          }
+          return {
+            ok: false,
+            timedOut: isTimeoutOutput(combined) || isTimeoutOutput(audit.error?.message),
+            error: `batch ${idx + 1} (${names.join(", ")}) failed: ${audit.error?.message || `exit ${code}`}`,
+          };
+        }
+        if (!existsSync(batchSarif)) {
+          return { ok: false, timedOut: false, error: `batch ${idx + 1} produced no SARIF` };
+        }
+        try {
+          const document = JSON.parse(readFileSync(batchSarif, "utf8"));
+          if (document.version !== "2.1.0" || !Array.isArray(document.runs)) {
+            throw new Error("invalid SARIF 2.1.0 document");
+          }
+          return { ok: true, code, runs: document.runs };
+        } catch (err) {
+          return { ok: false, timedOut: false, error: `batch ${idx + 1}: ${err.message}` };
+        }
+      } finally {
+        rmSync(batchRoot, { recursive: true, force: true });
+        rmSync(batchSarif, { force: true });
+      }
+    },
+  );
   const consolidatedRuns = mergeSarifRuns(mergedRuns);
   if (sarifValid && scannedCount === staged.length) {
     writeFileSync(SARIF_OUT, JSON.stringify({
@@ -362,7 +426,7 @@ function verify() {
     "## Findings",
     "",
     `- \`apm audit\` exit code: ${exitCode} (\`0\` clean, \`1\` critical, \`2\` warning, \`3\` infrastructure)`,
-    `- Batches: ${groups.length}; completed: ${scannedCount}/${staged.length} skills`,
+    `- Batches: ${batchCount}; completed: ${scannedCount}/${staged.length} skills`,
     ...(auditError ? [`- Scanner error: ${auditError}`] : []),
     `- Active: ${active.length} (error ${critical}, warning ${byLevel.warning || 0}, note ${byLevel.note || 0}) · Suppressed by baseline: ${suppressed.length}`,
     "",
@@ -428,16 +492,19 @@ function post(pr) {
 }
 
 // --- main -------------------------------------------------------------------
-if (process.argv.includes("--post")) {
-  post(flag("post"));
-} else if (process.argv.includes("--gate")) {
-  if (!existsSync(GATE_FILE)) throw new Error("missing gate.json: verification did not complete");
-  const g = JSON.parse(readFileSync(GATE_FILE, "utf8"));
-  if (g.fail) {
-    process.stderr.write(`[skills-verify] gate failed (apm audit exit=${g.exitCode}, critical=${g.critical ?? "?"})\n`);
-    process.exit(1);
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  if (process.argv.includes("--post")) {
+    post(flag("post"));
+  } else if (process.argv.includes("--gate")) {
+    if (!existsSync(GATE_FILE)) throw new Error("missing gate.json: verification did not complete");
+    const g = JSON.parse(readFileSync(GATE_FILE, "utf8"));
+    if (g.fail) {
+      process.stderr.write(`[skills-verify] gate failed (apm audit exit=${g.exitCode}, critical=${g.critical ?? "?"})\n`);
+      process.exit(1);
+    }
+    process.stderr.write("[skills-verify] gate passed\n");
+  } else {
+    verify();
   }
-  process.stderr.write("[skills-verify] gate passed\n");
-} else {
-  verify();
 }

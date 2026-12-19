@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mergeSarifRuns } from "./skillspector-baseline.mjs";
+import { isTimeoutOutput, planBatches, runBatches } from "./skills-verify.mjs";
 
 test("mergeSarifRuns combines batches with the same tool and category into one run", () => {
   const batch1 = {
@@ -96,4 +97,78 @@ test("mergeSarifRuns keeps runs with distinct tool names or automationDetails.id
       ["skillspector", "other/"],
     ],
   );
+});
+
+test("planBatches isolates large multi-file skills and respects file and skill caps", () => {
+  const counts = new Map([
+    ["a", 3],
+    ["b", 9],
+    ["c", 1],
+    ["d", 1],
+    ["e", 6],
+    ["f", 4],
+    ["large", 43],
+    ["g", 2],
+  ]);
+  const batches = planBatches([...counts.keys()], counts, { maxSkills: 5, maxFiles: 25 });
+  assert.deepEqual(batches, [
+    ["a", "b", "c", "d", "e"],
+    ["f"],
+    ["large"],
+    ["g"],
+  ]);
+});
+
+test("runBatches bisects a multi-skill batch on timeout and preserves all SARIF runs", () => {
+  const seen = [];
+  const result = runBatches(
+    [["waza-interactive", "waza-talk", "yomiyasu"]],
+    (names) => {
+      seen.push(names);
+      if (names.length > 1) {
+        return { ok: false, timedOut: true, error: "timed out" };
+      }
+      return {
+        ok: true,
+        code: names[0] === "yomiyasu" ? 2 : 0,
+        runs: [{ tool: { driver: { name: "skillspector" } }, results: [{ ruleId: names[0] }] }],
+      };
+    },
+    { logFn: () => {} },
+  );
+
+  assert.equal(result.sarifValid, true);
+  assert.equal(result.exitCode, 2);
+  assert.equal(result.scannedCount, 3);
+  assert.deepEqual(seen, [
+    ["waza-interactive", "waza-talk", "yomiyasu"],
+    ["waza-interactive", "waza-talk"],
+    ["waza-interactive"],
+    ["waza-talk"],
+    ["yomiyasu"],
+  ]);
+  assert.deepEqual(
+    result.mergedRuns.flatMap((r) => r.results.map((x) => x.ruleId)),
+    ["waza-interactive", "waza-talk", "yomiyasu"],
+  );
+});
+
+test("runBatches fails with exit 3 when a single-skill batch times out", () => {
+  const result = runBatches(
+    [["huge-skill"]],
+    () => ({ ok: false, timedOut: true, error: "batch 1 (huge-skill) failed: exit 3" }),
+    { logFn: () => {} },
+  );
+  assert.equal(result.sarifValid, false);
+  assert.equal(result.exitCode, 3);
+  assert.equal(result.scannedCount, 0);
+  assert.match(result.auditError, /huge-skill/);
+});
+
+test("isTimeoutOutput detects APM SkillSpector timeout messages", () => {
+  assert.equal(
+    isTimeoutOutput("[x] External scanner 'skillspector' failed: SkillSpector timed out after 300s."),
+    true,
+  );
+  assert.equal(isTimeoutOutput("invalid SARIF 2.1.0 document"), false);
 });
