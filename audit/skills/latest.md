@@ -1,4 +1,4 @@
-# Skill security audit · 2026-12-20T04:34Z
+# Skill security audit · 2026-12-22T06:17Z
 
 **Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@86f7cdeff476`
 **Scanner** APM external scanner — `apm audit --external skillspector` (offline, deterministic)
