@@ -30,7 +30,7 @@
 
           wazaVersion = "0.42.9";
           axVersion = "0.1.25";
-          sisakulintVersion = "0.4.5";
+          sisakulintVersion = "0.5.0";
           depgraphVersion = "0.7.8";
           nodeVersion = "26.15.1";
 
@@ -47,10 +47,10 @@
             aarch64-darwin = { name = "ax-darwin-arm64"; sha256 = "94633f9d61c743cffcf51e5338289d974c21428efb70bd2995e6c6ec13e062c1"; };
           };
           sisakulintAssets = {
-            x86_64-linux = { name = "sisakulint_${sisakulintVersion}_linux_amd64.tar.gz"; sha256 = "ef2a3d0073c9944f3e258db61c63a0ae6bb61cd18940e046eb807be6579d028a"; };
-            aarch64-linux = { name = "sisakulint_${sisakulintVersion}_linux_arm64.tar.gz"; sha256 = "b15fa1df30a5b5df810eefe696bf560b1cf96715031a9ab97e10eedf5ad382bc"; };
-            x86_64-darwin = { name = "sisakulint_${sisakulintVersion}_darwin_amd64.tar.gz"; sha256 = "c479b85027cab658fce58bd5bce5512655b515e11e3e87aee1aab1b1ab3d06f2"; };
-            aarch64-darwin = { name = "sisakulint_${sisakulintVersion}_darwin_arm64.tar.gz"; sha256 = "9df0d57620e3ec08a706670eff57b86c01bb8c801aa094c51b92cc92ad5fd29f"; };
+            x86_64-linux = { name = "sisakulint_${sisakulintVersion}_linux_amd64.tar.gz"; sha256 = "8c2aac28c08b654c876288f6215af3366891df7f36fff3b1b497e8f885b4655e"; };
+            aarch64-linux = { name = "sisakulint_${sisakulintVersion}_linux_arm64.tar.gz"; sha256 = "3a8907e041d3a77a1d5cfe4c71a0b69021b290cc6627a44b424cda1cd52fb6db"; };
+            x86_64-darwin = { name = "sisakulint_${sisakulintVersion}_darwin_amd64.tar.gz"; sha256 = "002f8cd97cec72604d26124c126f875a6b05d88f4ea277ea276602442886a3a1"; };
+            aarch64-darwin = { name = "sisakulint_${sisakulintVersion}_darwin_arm64.tar.gz"; sha256 = "210dbdb5399836e05b91101ece2ce98d14f6effbb64a259e07d07c684af73a02"; };
           };
           # TamaT-LLC/depgraph-cli ships no Intel macOS build; the images only need
           # the Linux ones. Hashes come from each asset's own .sha256 file.
