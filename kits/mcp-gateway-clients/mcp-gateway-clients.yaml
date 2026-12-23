@@ -1,0 +1,88 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: MCP gateway client config (T3 Code & Codex)
+description: >-
+  Registers the sbx MCP gateway (http://mcp-gateway.docker.internal/mcp) in
+  T3 Code (~/.t3/userdata/settings.json) and Codex CLI (~/.codex/config.toml)
+  on every sandbox boot, so all agents (Claude Code, Codex, Antigravity via
+  T3 Code) automatically see every host/remote MCP server (repo-knowledge,
+  exa, artifactshare, etc.) without per-sandbox hooks.
+provides: ["mcp-gateway-clients"]
+version: "1.0.0"
+
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      startup:
+        - description: Configure T3 Code and Codex CLI to use the sbx MCP gateway
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              url="${MCP_GATEWAY_URL:-http://mcp-gateway.docker.internal/mcp}"
+              token="${MCP_SENTINEL_TOKEN_NAME:-proxy-managed}"
+
+              # --- 1. T3 Code (~/.t3/userdata/settings.json) ---
+              # Use node (always present in common-* templates) for atomic JSON merge.
+              if command -v node >/dev/null 2>&1; then
+                t3_dir="$HOME/.t3/userdata"
+                t3_settings="$t3_dir/settings.json"
+                mkdir -p "$t3_dir"
+                node -e '
+                  const fs = require("fs");
+                  const path = process.argv[1];
+                  const url = process.argv[2];
+                  const token = process.argv[3];
+                  let data = {};
+                  try {
+                    if (fs.existsSync(path)) {
+                      data = JSON.parse(fs.readFileSync(path, "utf8"));
+                    }
+                  } catch {
+                    process.exit(0);
+                  }
+                  if (!data || typeof data !== "object" || Array.isArray(data)) {
+                    data = {};
+                  }
+                  const servers = (data.mcpServers && typeof data.mcpServers === "object" && !Array.isArray(data.mcpServers))
+                    ? { ...data.mcpServers }
+                    : {};
+                  // Drop legacy per-repo alias if it points to the same gateway URL to avoid duplicate tool registration.
+                  if (servers["repo-knowledge"]?.transport?.url === url) {
+                    delete servers["repo-knowledge"];
+                  }
+                  servers["mcp-gateway"] = {
+                    enabled: true,
+                    transport: {
+                      type: "http",
+                      url,
+                      headers: [
+                        {
+                          name: "Authorization",
+                          value: `Bearer ${token}`,
+                          sensitive: false,
+                        },
+                      ],
+                    },
+                  };
+                  data.mcpServers = servers;
+                  const tmp = `${path}.tmp.${process.pid}`;
+                  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + "\n", "utf8");
+                  fs.renameSync(tmp, path);
+                ' "$t3_settings" "$url" "$token"
+              fi
+
+              # --- 2. Codex CLI (~/.codex/config.toml) ---
+              codex_dir="$HOME/.codex"
+              codex_cfg="$codex_dir/config.toml"
+              mkdir -p "$codex_dir"
+              touch "$codex_cfg"
+              if ! grep -qF "[mcp_servers.mcp-gateway]" "$codex_cfg"; then
+                printf '\n[mcp_servers.mcp-gateway]\nurl = "%s"\nhttp_headers = { Authorization = "Bearer %s" }\n' "$url" "$token" >>"$codex_cfg"
+              fi
+
+# Capability-only mixin: it adds no files to the workload.
+build: |
+  FROM scratch

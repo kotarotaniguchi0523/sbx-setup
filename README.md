@@ -3,6 +3,20 @@
 Docker Sandboxes (sbx) のテンプレートと共通設定。Skill はすべて **APM（Agent Package Manager）経由**。
 入口は **`sbx env`**（宣言的ファイル + 1コマンド）で、ビルドから sbx への取り込みまで一気通貫。
 
+## AnyProjects 連携（実験中・マージ保留）
+
+**本採用の判断が済むまで、この変更をマージしないでください。**
+
+macOS で `tools/sbx-up.sh` を使うと、Sandbox 名ごとに T3 Code と Codex の保存先を分けます。
+`sbxenv.mac.yaml` の相対パスはリポジトリを `~/ghq/github.com/<owner>/<repo>` に置く前提です。
+別の場所で使う場合は、作成前に `plan` でマウント元を確認してください。
+
+- `~/.local/state/sbx/<name>/t3/anyprojects/app/server/cli.js` を配置済みの環境だけ、起動時に AnyProjects Kit を追加します。サーバー本体、Linux 用の依存関係、認証情報は同梱しません。
+- 既存の Sandbox では `tools/anyprojects-start.sh <name>` で起動と接続を確認できます。SSH の接続先は `<name>.sbx` です。
+- 履歴は同じマウント内の `anyprojects/data` に残ります。再作成時は同じ名前と保存先を使い、複数のサーバーで同じデータベースを開かないでください。保存先を削除した場合に備え、必要なデータは別途バックアップしてください。
+
+本採用前に、使い捨ての環境で削除・再作成後の会話の復元、エージェントへの送信、サーバーの配布・更新手順を確認します。
+
 ## 構成
 
 ```
@@ -119,12 +133,12 @@ macOS は共通ファイルの**後に** `sbxenv.mac.yaml` を重ねる（sbx �
 
 ```zsh
 # macOS
-sbx env run sbx-setup/sbxenv.yaml sbx-setup/sbxenv.mac.yaml --name common-opencode \
+sbx env run sbx-setup/sbxenv.yaml sbx-setup/sbxenv.mac.yaml --name common-opencode --env-arg stateName=common-opencode \
   --env-arg workspace=$HOME/projects
 sbx env run sbx-setup/sbxenv.yaml sbx-setup/sbxenv.mac.yaml sbx-setup/sbxenv.codex.yaml \
-  --name common-codex --env-arg workspace=$HOME/projects
+  --name common-codex --env-arg stateName=common-codex --env-arg workspace=$HOME/projects
 sbx env run sbx-setup/sbxenv.yaml sbx-setup/sbxenv.mac.yaml sbx-setup/sbxenv.claude.yaml \
-  --name common-claude --env-arg workspace=$HOME/projects
+  --name common-claude --env-arg stateName=common-claude --env-arg workspace=$HOME/projects
 ```
 
 `create` / `exec` / `rm` も同じファイルを同じ順で渡す。

@@ -1,0 +1,33 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: AnyProjects for persistent T3 sandboxes
+description: Start the per-sandbox AnyProjects server staged on the t3-state mount.
+provides: ["anyprojects"]
+version: "1.0.0"
+capabilities:
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      startup:
+        - description: Start AnyProjects if provisioned
+          command:
+            - bash
+            - -c
+            - |
+              set -eu
+              base="$HOME/.t3/anyprojects"
+              [ -f "$base/app/server/cli.js" ] || exit 0
+              umask 077
+              mkdir -p "$base/data"
+              if [ ! -e "$HOME/.anyprojects" ] && [ ! -L "$HOME/.anyprojects" ]; then
+                ln -s "$base/data" "$HOME/.anyprojects"
+              fi
+              [ "$HOME/.anyprojects" -ef "$base/data" ] || exit 1
+              cd "$HOME"
+              export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+              export CLAUDE_CODE_EXECUTABLE="$HOME/.local/bin/claude"
+              export CODEX_PATH="$HOME/.local/share/mise/shims/codex"
+              export ANYPROJECTS_BUNDLED_ADAPTERS_ONLY=1
+              nohup setsid /usr/local/bin/node "$base/app/server/cli.js" --data-dir "$base/data" --host 127.0.0.1 --port 43120 </dev/null >>"$base/server.log" 2>&1 &
+build: |
+  FROM scratch

@@ -18,3 +18,12 @@ sandboxOptions:
 
 kits:
   - docker.io/sbx/claude-sessions:1.0.0
+
+# Code Mode (experimental, Claude Code v2.1.323+): Claude writes one JavaScript
+# program that calls tools and MCP servers, and only the result enters the
+# context. The VM is the security boundary here, so it does not matter that
+# Code Mode's own sandbox covers only shell commands. The first interactive
+# session asks to confirm "Yes, turn on Code Mode". Set to "0" to turn it off.
+# https://code.claude.com/docs/en/code-mode
+env:
+  CLAUDE_CODE_EXPERIMENTAL_CODE_MODE: "1"
