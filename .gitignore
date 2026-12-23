@@ -7,3 +7,8 @@
 
 # npm installs used to generate lockfiles (never commit)
 tools/npm/**/node_modules/
+
+# Local sandbox overlays
+/sbxenv.*.local.yaml
+/kits/*.local/
+/hooks/*.local/

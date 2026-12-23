@@ -9,6 +9,11 @@ schemaVersion: "1"
 # this file only holds what needs a macOS host. Nothing here is baked into the
 # template images: everything below runs or resolves on the host.
 
+args:
+  stateName:
+    default: default
+    description: Per-sandbox state directory name under ~/.local/state/sbx (pass the sandbox name via tools/sbx-up.sh)
+
 # repo-knowledge … stdio MCP server run on the host (unsupported on Windows
 # upstream). It reuses the host's `gh` login and its knowledge store
 # (~/.repo-knowledge), so the host agents and every sandbox read the same rules.
@@ -17,6 +22,15 @@ mcp:
     - name: repo-knowledge
       command: npx
       args: ["-y", "@tamat-llc/repo-knowledge-mcp@0.4.6", "serve"]
+    - name: chrome-devtools
+      command: npx
+      args: ["-y", "chrome-devtools-mcp@1.16.0", "--headless", "--isolated", "--no-file-navigations", "--no-usage-statistics", "--no-performance-crux"]
+
+lifecycle:
+  postCreate:
+    - name: Connect Antigravity CLI to the sandbox MCP gateway
+      command: ./hooks/connect-agy-gateway.sh
+      timeout: 1m
 
 # 1Password, without putting `op` or any key into the images:
 #
@@ -34,6 +48,14 @@ mcp:
 kits:
   - ./kits/ssh-agent
   - ./kits/host-skills
+  - ./kits/t3-state
+  - ./kits/codex-sessions
+
+# T3 Code (~/.t3) と Codex セッション履歴をサンドボックス名ごとのホストフォルダに永続化する。
+# パスは sbxenv.mac.yaml からの相対パス（~/ghq/github.com/<owner>/<repo> から4階層上が $HOME）。
+mounts:
+  /home/agent/.t3: ../../../../.local/state/sbx/${{ env.args.stateName }}/t3
+  /home/agent/codex-history: ../../../../.local/state/sbx/${{ env.args.stateName }}/codex-sessions
 
 env:
   CLAUDE_CODE_PLUGIN_DIRS: /opt/host-claude-plugins
