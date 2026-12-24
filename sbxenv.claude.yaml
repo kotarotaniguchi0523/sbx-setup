@@ -6,8 +6,8 @@ schemaVersion: "1"
 #     sbx-setup/sbxenv.claude.yaml --name <name> --env-arg workspace=<dir>
 #
 # docker.io/sbx/claude-sessions keeps ~/.claude/{projects,sessions,todos,
-# shell-snapshots,statsig} in a host directory managed by sbx, so the
-# conversations survive `sbx env rm` + recreate (resume with /resume). It
+# shell-snapshots,statsig,jobs} in a per-sandbox host directory, so the
+# conversations survive `sbx env rm` + recreate with the same name (resume with /resume). It
 # requires the claude agent, which is why it lives in this overlay rather than
 # in the shared file.
 
@@ -17,4 +17,4 @@ sandboxOptions:
   template: ghcr.io/kotarotaniguchi0523/common-claude:dev
 
 kits:
-  - docker.io/sbx/claude-sessions:1.0.0
+  - docker.io/sbx/claude-sessions:1.1.1

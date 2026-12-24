@@ -136,7 +136,8 @@ sbx env run sbx-setup/sbxenv.yaml sbx-setup/sbxenv.mac.yaml sbx-setup/sbxenv.cla
 
 ## 会話の保持（Claude Code / Codex / OpenCode / Antigravity）
 
-`sbxenv.claude.yaml` を重ねると公式 mixin `docker.io/sbx/claude-sessions:1.0.0` が付き、`~/.claude/{projects,sessions,todos,shell-snapshots,statsig}` が sbx 管理のホスト側ディレクトリに保存される。作り直しても `/resume` で続きから再開できる。
+`sbxenv.claude.yaml` を重ねると公式 mixin `docker.io/sbx/claude-sessions:1.1.1` が付き、`~/.claude/{projects,sessions,todos,shell-snapshots,statsig,jobs}` が sbx 管理のホスト側ディレクトリに保存される。同じ Sandbox 名で作り直せば `/resume` で続きから再開できる。
+1.0.0 からの更新時は履歴の保存先が `/home/agent/claude-history/` 直下から `/home/agent/claude-history/<Sandbox名>/` に変わる。旧履歴は自動移行されないため、再作成前にバックアップし、必要な履歴を対象の Sandbox 名の配下にコピーする。
 `sbxenv.codex.yaml` も同様に公式 mixin `docker.io/sbx/codex-sessions:1.1.0` で `~/.codex/{sessions,archived_sessions}` をホスト側に保存する（認証・設定は移さない）。
 どちらの公式 mixin もそのエージェントを要求するため共通ファイルには置かない。
 OpenCode 用の公式 sessions mixin はまだ無いので、共通ファイルにローカル mixin [`kits/opencode-sessions`](kits/opencode-sessions/opencode-sessions.yaml) を入れてある。OpenCode v2 の会話 DB（`~/.local/share/opencode/opencode.db` + WAL/SHM）と `storage/session_diff` をホスト側に symlink で保持し、作り直しても会話が消えない（認証 `auth.json` と設定 `opencode.json` は sandbox 内に留める）。
