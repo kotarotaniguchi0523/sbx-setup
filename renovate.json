@@ -1,28 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "schedule:daily", "helpers:pinGitHubActionDigests"],
-  "timezone": "Asia/Tokyo",
-  "minimumReleaseAge": "3 days",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",
-  "prConcurrentLimit": 4,
-  "prHourlyLimit": 2,
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 10,
   "vulnerabilityAlerts": {
-    "description": "Security fixes from Dependabot / OSV alerts: open at any time without the release-age wait, merge when build passes",
+    "description": "Security fixes from Dependabot / OSV alerts: open without the release-age wait, merge when build passes",
     "enabled": true,
     "labels": ["security"],
-    "schedule": ["at any time"],
     "minimumReleaseAge": null,
     "groupName": null,
     "automerge": true,
     "platformAutomerge": true
   },
   "osvVulnerabilityAlerts": true,
+  "automerge": true,
+  "platformAutomerge": true,
   "automergeStrategy": "squash",
   "customManagers": [
     {
       "customType": "regex",
       "description": "npm CLI version pinned in the kit Dockerfiles",
-      "fileMatch": ["(^|/)common-.*\\.dockerfile$"],
+      "managerFilePatterns": ["/(^|/)common-.*\\.dockerfile$/"],
       "matchStrings": ["npm install -g npm@(?<currentValue>[\\w.-]+)"],
       "datasourceTemplate": "npm",
       "depNameTemplate": "npm"
@@ -30,7 +30,7 @@
     {
       "customType": "regex",
       "description": "Base sandbox-template image",
-      "fileMatch": ["(^|/)common-.*\\.dockerfile$"],
+      "managerFilePatterns": ["/(^|/)common-.*\\.dockerfile$/"],
       "matchStrings": ["docker/sandbox-templates:(?<currentValue>[\\w.-]+)"],
       "datasourceTemplate": "docker",
       "depNameTemplate": "docker/sandbox-templates"
@@ -38,14 +38,14 @@
     {
       "customType": "regex",
       "description": "npm MCP servers pinned in the sbxenv files (npx -y <pkg>@<version>)",
-      "fileMatch": ["(^|/)sbxenv(\\.[\\w-]+)?\\.yaml$"],
+      "managerFilePatterns": ["/(^|/)sbxenv(\\.[\\w-]+)?\\.yaml$/"],
       "matchStrings": ["\"(?<depName>@?[\\w./-]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
       "datasourceTemplate": "npm"
     },
     {
       "customType": "regex",
       "description": "sisakulint pinned in tools/sisakulint.version",
-      "fileMatch": ["(^|/)tools/sisakulint\\.version$"],
+      "managerFilePatterns": ["/(^|/)tools/sisakulint\\.version$/"],
       "matchStrings": ["(?<currentValue>[\\d.]+)"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "sisaku-security/sisakulint"
@@ -53,7 +53,7 @@
     {
       "customType": "regex",
       "description": "Portable Go pinned in tools/golang.version",
-      "fileMatch": ["(^|/)tools/golang\\.version$"],
+      "managerFilePatterns": ["/(^|/)tools/golang\\.version$/"],
       "matchStrings": ["(?<currentValue>[\\d.]+)"],
       "datasourceTemplate": "golang-version",
       "depNameTemplate": "golang"
@@ -61,7 +61,7 @@
     {
       "customType": "regex",
       "description": "OpenCode v2 pinned in tools/opencode.version (official installer)",
-      "fileMatch": ["(^|/)tools/opencode\\.version$"],
+      "managerFilePatterns": ["/(^|/)tools/opencode\\.version$/"],
       "matchStrings": ["(?<currentValue>[\\d.]+)"],
       "datasourceTemplate": "npm",
       "depNameTemplate": "@opencode/cli"
@@ -94,12 +94,6 @@
       "labels": ["security"],
       "prPriority": 20,
       "minimumReleaseAge": "0 days",
-      "automerge": true,
-      "platformAutomerge": true
-    },
-    {
-      "description": "minor / patch / pin / digest merge automatically once the required build check passes; major stays manual",
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true,
       "platformAutomerge": true
     },

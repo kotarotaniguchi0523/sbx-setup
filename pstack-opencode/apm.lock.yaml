@@ -19,7 +19,7 @@ dependencies:
 - repo_url: microsoft/apm
   name: apm-usage
   host: github.com
-  resolved_commit: c22c452f33dd8452e24764d85b7d4b41cba848bc
+  resolved_commit: bac70da2c267a13540e36a961e76d47be1071051
   version: unknown
   virtual_path: packages/apm-guide/.apm/skills/apm-usage
   is_virtual: true
@@ -36,20 +36,20 @@ dependencies:
   - .agents/skills/apm-usage/troubleshooting.md
   - .agents/skills/apm-usage/workflow.md
   deployed_file_hashes:
-    .agents/skills/apm-usage/SKILL.md: sha256:ea6d9154469f0a482f5dbfa84e7cee83683653fb62735f566cb51bcb44afade7
-    .agents/skills/apm-usage/authentication.md: sha256:4711e131ce7b54b8e110a41b3722803f1ede2c0f778a166bb5c9a7937bea2834
-    .agents/skills/apm-usage/commands.md: sha256:0884c20750a0061bb7e961bf2b9cd8082191512cd02e2d2b38aadaf28fcdc294
-    .agents/skills/apm-usage/dependencies.md: sha256:1b0a7fbe9d3e1e92f4689f741e23896ebe3e1f0860f9b6d8e95f6c15dbc53cac
-    .agents/skills/apm-usage/governance.md: sha256:8110c67252a378b982d49464f63f2f5d67d7cd8e467756784eb2045d0493ed83
+    .agents/skills/apm-usage/SKILL.md: sha256:87f7b5f4d542a724aaffa44d3843d18d41cb6542f10fb0901cdd4236cd36f025
+    .agents/skills/apm-usage/authentication.md: sha256:7dcfe194427bd880f0264acc71e9223c059d34564e81885372de09bcfba6f355
+    .agents/skills/apm-usage/commands.md: sha256:6baeadef598c7b3f80c3d9684f68d3f0628622801082ee2608e032b515345b04
+    .agents/skills/apm-usage/dependencies.md: sha256:081476d1971329e6602a62d4b267c745b9656337bda5da97df8d524de8b841cb
+    .agents/skills/apm-usage/governance.md: sha256:da87665888b1543e6cd9bf542f90959e398eda409121b3e6276b10933fde38b4
     .agents/skills/apm-usage/installation.md: sha256:a8d33ceeb41626d809ed07e0cdd16ba74f0510b5842bab64b7f6dc3e3fdb1057
-    .agents/skills/apm-usage/package-authoring.md: sha256:e01eece33ea81c5437cdd00b9e1b93bce533a81839d2499b27ad2f5a687f065c
+    .agents/skills/apm-usage/package-authoring.md: sha256:f1b8324482bf4a484883d95976783b6a48ccfa1b90029d1034f7022d5398badb
     .agents/skills/apm-usage/troubleshooting.md: sha256:8ccdb12268da67f484706f825f7b5ae8fdb9bc9960defdf4212093d480b36313
-    .agents/skills/apm-usage/workflow.md: sha256:251a9374bd2dc3ef291b519442cdfe8edff7003820392cbdd1bd5ec23b9771b4
-  content_hash: sha256:09abefbe6f5c7193d6f385988d2032e80b17eef2c1272e73f255703fe431df59
+    .agents/skills/apm-usage/workflow.md: sha256:3d93010b0968a860a8535035606cdc5ae6c78d84f9b7165c78038056e4328858
+  content_hash: sha256:ff96fa6c5cc01dc3e143103f372d481ee26f4bba4c152593993316ed0b2fd868
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: e7a7aec73bec734c82288929db5814b46fb983a7
+  resolved_commit: 5b634209d363f88c4bb74be71eeb17d5286888dd
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -59,13 +59,36 @@ dependencies:
   - .agents/skills/waza-interactive
   - .agents/skills/waza-interactive/SKILL.md
   - .agents/skills/waza-interactive/tests/eval.yaml
+  - .agents/skills/waza-talk
+  - .agents/skills/waza-talk/SKILL.md
+  - .agents/skills/waza-talk/references/checks.md
+  - .agents/skills/waza-talk/references/scope.md
+  - .agents/skills/waza-talk/scripts/install-cracktro.mjs
+  - .agents/skills/waza-talk/tests/eval.yaml
+  - .agents/skills/waza-talk/tests/tasks/audio-refusal.yaml
+  - .agents/skills/waza-talk/tests/tasks/evidence-scene.yaml
+  - .agents/skills/waza-talk/tests/tasks/pipeline-scene.yaml
+  - .agents/skills/waza-talk/tests/tasks/scope-graders-5min.yaml
+  - .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml
+  - .agents/skills/waza-talk/tests/trigger_tests.yaml
   - .agents/skills/waza/SKILL.md
   deployed_file_hashes:
     .agents/skills/code-explainer/SKILL.md: sha256:5390cb6bc9ddd8a6419bbf07f27ec9aae7b8e74dcdcfccf9b5acb67501ee0f8c
     .agents/skills/waza-interactive/SKILL.md: sha256:f09a6dd7466fd67db3cf1ed2c6f09746fb8d704229ea497c8651884e77345f55
     .agents/skills/waza-interactive/tests/eval.yaml: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
+    .agents/skills/waza-talk/SKILL.md: sha256:54411194f24cff77b77bab56b92b29351ed9dc1498b3d6046e2bc65c3f5ce97a
+    .agents/skills/waza-talk/references/checks.md: sha256:e2decb6abe1a2aad0ec500fb88908b864bf004419ac55410069971a117a39566
+    .agents/skills/waza-talk/references/scope.md: sha256:82e7e688819f9cf59108d63203ff13c9311a382d119b1a44dc104deebe06717c
+    .agents/skills/waza-talk/scripts/install-cracktro.mjs: sha256:7d0e4318a5a02a0adcdc7c0dea89cee11831dae90832544f26cb72624ea1186e
+    .agents/skills/waza-talk/tests/eval.yaml: sha256:7a8eb7484a125a6c553d01986dd3e5a491c7732d6dab3466644a9cbaba07a79e
+    .agents/skills/waza-talk/tests/tasks/audio-refusal.yaml: sha256:2f9c9a28e39232d3acea30b6de3f190158479a6743861de97fd6016e24b18b1a
+    .agents/skills/waza-talk/tests/tasks/evidence-scene.yaml: sha256:74259c2fcf72935bc2357f1f233427944d14b826ccd28f3d37f62dea6514f133
+    .agents/skills/waza-talk/tests/tasks/pipeline-scene.yaml: sha256:390aaa80a050ed1d660bd184988a30343801afcd9120d238b37a01f198d187aa
+    .agents/skills/waza-talk/tests/tasks/scope-graders-5min.yaml: sha256:07f0f5e83f21ef199b1c5238e270035c4d6d53eafa5812cb70f0dcbb9b333e20
+    .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml: sha256:0f561216937a8c40049bdcf30345fee5d1d45496a7004464169b3b1962328cc5
+    .agents/skills/waza-talk/tests/trigger_tests.yaml: sha256:2d0dc65824dda019fcde1c70ccc1aa63c6450022d7f5d9e7cbfb657faf00f9dc
     .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
-  content_hash: sha256:9bf438ffc5a65eedb6fd2f49f39b6b6447393aad685c0456feb1b53b6b7e4c64
+  content_hash: sha256:ff9924bdb67088f0a06726440f4cec99e15d300c9ae9c9c6fa0939786407f1a2
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
@@ -6645,7 +6668,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:ea6d9154469f0a482f5dbfa84e7cee83683653fb62735f566cb51bcb44afade7
+  content_hash: sha256:87f7b5f4d542a724aaffa44d3843d18d41cb6542f10fb0901cdd4236cd36f025
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/authentication.md
@@ -6654,7 +6677,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:4711e131ce7b54b8e110a41b3722803f1ede2c0f778a166bb5c9a7937bea2834
+  content_hash: sha256:7dcfe194427bd880f0264acc71e9223c059d34564e81885372de09bcfba6f355
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/commands.md
@@ -6663,7 +6686,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:0884c20750a0061bb7e961bf2b9cd8082191512cd02e2d2b38aadaf28fcdc294
+  content_hash: sha256:6baeadef598c7b3f80c3d9684f68d3f0628622801082ee2608e032b515345b04
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/dependencies.md
@@ -6672,7 +6695,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:1b0a7fbe9d3e1e92f4689f741e23896ebe3e1f0860f9b6d8e95f6c15dbc53cac
+  content_hash: sha256:081476d1971329e6602a62d4b267c745b9656337bda5da97df8d524de8b841cb
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/governance.md
@@ -6681,7 +6704,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:8110c67252a378b982d49464f63f2f5d67d7cd8e467756784eb2045d0493ed83
+  content_hash: sha256:da87665888b1543e6cd9bf542f90959e398eda409121b3e6276b10933fde38b4
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/installation.md
@@ -6699,7 +6722,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:e01eece33ea81c5437cdd00b9e1b93bce533a81839d2499b27ad2f5a687f065c
+  content_hash: sha256:f1b8324482bf4a484883d95976783b6a48ccfa1b90029d1034f7022d5398badb
 - kind: project-relative
   target: opencode
   value: .agents/skills/apm-usage/troubleshooting.md
@@ -6717,7 +6740,7 @@ deployments:
   owners:
   - microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
   active_owner: microsoft/apm/packages/apm-guide/.apm/skills/apm-usage
-  content_hash: sha256:251a9374bd2dc3ef291b519442cdfe8edff7003820392cbdd1bd5ec23b9771b4
+  content_hash: sha256:3d93010b0968a860a8535035606cdc5ae6c78d84f9b7165c78038056e4328858
 - kind: project-relative
   target: opencode
   value: .agents/skills/ax
@@ -7177,6 +7200,114 @@ deployments:
   - microsoft/waza
   active_owner: microsoft/waza
   content_hash: sha256:fdb84af4a57da4ad360f1bbf35d34b7ae786586f3c73f8abff2a5ff63ced8e00
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: null
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:54411194f24cff77b77bab56b92b29351ed9dc1498b3d6046e2bc65c3f5ce97a
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/references/checks.md
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:e2decb6abe1a2aad0ec500fb88908b864bf004419ac55410069971a117a39566
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/references/scope.md
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:82e7e688819f9cf59108d63203ff13c9311a382d119b1a44dc104deebe06717c
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/scripts/install-cracktro.mjs
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:7d0e4318a5a02a0adcdc7c0dea89cee11831dae90832544f26cb72624ea1186e
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/eval.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:7a8eb7484a125a6c553d01986dd3e5a491c7732d6dab3466644a9cbaba07a79e
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/tasks/audio-refusal.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:2f9c9a28e39232d3acea30b6de3f190158479a6743861de97fd6016e24b18b1a
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/tasks/evidence-scene.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:74259c2fcf72935bc2357f1f233427944d14b826ccd28f3d37f62dea6514f133
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/tasks/pipeline-scene.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:390aaa80a050ed1d660bd184988a30343801afcd9120d238b37a01f198d187aa
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/tasks/scope-graders-5min.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:07f0f5e83f21ef199b1c5238e270035c4d6d53eafa5812cb70f0dcbb9b333e20
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:0f561216937a8c40049bdcf30345fee5d1d45496a7004464169b3b1962328cc5
+- kind: project-relative
+  target: opencode
+  value: .agents/skills/waza-talk/tests/trigger_tests.yaml
+  runtime: null
+  scope: project
+  owners:
+  - microsoft/waza
+  active_owner: microsoft/waza
+  content_hash: sha256:2d0dc65824dda019fcde1c70ccc1aa63c6450022d7f5d9e7cbfb657faf00f9dc
 - kind: project-relative
   target: opencode
   value: .agents/skills/waza/SKILL.md

@@ -29,7 +29,7 @@ schedule は変更パスのフィルターと組み合わせられないため�
 | skills-audit | 月曜 00:00 | APM で固定したスキル群を専用の一時ディレクトリで全件監査。Issue・監査ブランチ・Code Scanning に報告 |
 | nix-lock | 手動のみ | flake.lock だけ生成・更新。通常の定期更新は Renovate が担当 |
 
-Renovate も `schedule:daily`（毎日）で動く。更新系は毎日、監査（skills-audit）だけ週次。
+Renovate は時間帯を縛らず、実行のたびに PR を作る（1時間に作る PR・同時に開く PR はそれぞれ最大10本。`prHourlyLimit` / `prConcurrentLimit`）。更新系は毎日、監査（skills-audit）だけ週次。
 
 ### 更新 PR は更新元ごとに常に最新の 1 本
 
@@ -45,7 +45,7 @@ Renovate も `schedule:daily`（毎日）で動く。更新系は毎日、監査
 自動更新の PR は HoshuHoo App のトークンで作成・更新し、コミットは `create-pull-request` の `sign-commits: true` で署名する。
 `GITHUB_TOKEN` で作った PR の `pull_request` の実行は GitHub の仕様で承認待ち（`action_required`）になり、必須の `build` が揃わず止まる（2026-12 時点で承認待ちが 67 件溜まった）。App のトークンならこの承認は不要で、通常どおりチェックが起動する。
 PR 作成後に `gh pr merge --auto --squash` で自動マージを予約し、必須の `build` が通るとマージされる。APM / pstack は `skills-verify.mjs --gate` が通ったときだけ予約する。
-Renovate は minor / patch / pin / digest と脆弱性修正（リリース経過日数を待たず即時）を自動マージし、major は手動。
+Renovate は major を含むすべての更新と脆弱性修正（リリース経過日数を待たず即時）を、必須の `build` が通れば自動マージする。
 
 App の秘密鍵は Environment `hoshuhoo`（デプロイ可能なブランチは main だけ）の Secret `NEON_APP_PRIVATE_KEY`、Client ID はリポジトリの Variable `NEON_APP_CLIENT_ID` に置く。
 

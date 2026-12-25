@@ -136,7 +136,8 @@ sbx env run sbx-setup/sbxenv.yaml sbx-setup/sbxenv.mac.yaml sbx-setup/sbxenv.cla
 
 ## 会話の保持（Claude Code / Codex / OpenCode / Antigravity）
 
-`sbxenv.claude.yaml` を重ねると公式 mixin `docker.io/sbx/claude-sessions:1.0.0` が付き、`~/.claude/{projects,sessions,todos,shell-snapshots,statsig}` が sbx 管理のホスト側ディレクトリに保存される。作り直しても `/resume` で続きから再開できる。
+`sbxenv.claude.yaml` を重ねると公式 mixin `docker.io/sbx/claude-sessions:1.1.1` が付き、`~/.claude/{projects,sessions,todos,shell-snapshots,statsig,jobs}` が sbx 管理のホスト側ディレクトリに保存される。同じ Sandbox 名で作り直せば `/resume` で続きから再開できる。
+1.0.0 からの更新時は履歴の保存先が `/home/agent/claude-history/` 直下から `/home/agent/claude-history/<Sandbox名>/` に変わる。旧履歴は自動移行されないため、再作成前にバックアップし、必要な履歴を対象の Sandbox 名の配下にコピーする。
 `sbxenv.codex.yaml` も同様に公式 mixin `docker.io/sbx/codex-sessions:1.1.0` で `~/.codex/{sessions,archived_sessions}` をホスト側に保存する（認証・設定は移さない）。
 どちらの公式 mixin もそのエージェントを要求するため共通ファイルには置かない。
 OpenCode 用の公式 sessions mixin はまだ無いので、共通ファイルにローカル mixin [`kits/opencode-sessions`](kits/opencode-sessions/opencode-sessions.yaml) を入れてある。OpenCode v2 の会話 DB（`~/.local/share/opencode/opencode.db` + WAL/SHM）と `storage/session_diff` をホスト側に symlink で保持し、作り直しても会話が消えない（認証 `auth.json` と設定 `opencode.json` は sandbox 内に留める）。
@@ -411,7 +412,7 @@ lefthook install
 - `.github/workflows/skills-verify.yml` … PR で **skill / lock の差分だけ**を APM 経由で検証し、結果を **PR にコメント**（upsert）。**Changelog 形式**（日付・バージョン・変更・**検出箇所**＝ファイル:行＋パーマリンク）で出力し、誤検知は **`tools/skillspector-baseline.yaml`** で抑制、**残った error のみゲート**
 - `.github/workflows/apm-update.yml` … 毎日 `apm update`（外部 skill の ref を更新）→ 差分検証 → PR
 - `.github/workflows/pstack-update.yml` … 毎日 03:17 UTC に本家 `cursor/plugins` の `pstack/` の tree 変化を検知し PR を作成
-- `renovate.json` … Dependabot / OSV alerts 連携（`vulnerabilityAlerts`）／**依存ごとに 1 PR**／**毎日実行（同じ更新元の PR は常に最新1本）**／**リリース後3日待ってから PR**（`minimumReleaseAge: "3 days"` + `internalChecksFilter: strict`）。security 修正は即時／minor・patch・pin・digest と security は必須の `build` が通れば自動マージ（major は手動）
+- `renovate.json` … Dependabot / OSV alerts 連携（`vulnerabilityAlerts`）／**依存ごとに 1 PR**／**時間帯の制限なし（同じ更新元の PR は常に最新1本。1時間に作る PR・同時に開く PR は最大10本）**／**リリース後1日待ってから PR**（`minimumReleaseAge: "1 day"` + `internalChecksFilter: strict`）。security 修正は即時／major を含むすべての更新と security は必須の `build` が通れば自動マージ
 - base イメージは **digest ピン**。pstack / base / npm / sisakulint / Go / waza / ax / depgraph / repo-knowledge-mcp を追従
 - 署名: コミットは **SSH 署名**（`gpg.format=ssh`）。GitHub の Signing Key に `id_ed25519.pub` を登録すると Verified 表示
 
