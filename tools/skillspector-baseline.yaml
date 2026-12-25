@@ -82,6 +82,9 @@
 - rule: AS2
   path: "apm-usage/commands.md"
   reason: "documents `apm mcp` commands"
+- rule: AS2
+  path: "apm-usage/package-authoring.md"
+  reason: "documents that `apm pack` strips credentials from a bundle's `.mcp.json`, not an instruction to read MCP config"
 - rule: SC2
   path: "apm-usage/installation.md"
   reason: "quotes the upstream APM installer (`install.sh`); this skill does not fetch it"
