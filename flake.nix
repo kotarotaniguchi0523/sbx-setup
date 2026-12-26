@@ -31,7 +31,7 @@
           wazaVersion = "0.42.9";
           axVersion = "0.1.25";
           sisakulintVersion = "0.5.0";
-          depgraphVersion = "0.7.8";
+          depgraphVersion = "0.8.0";
           nodeVersion = "26.15.1";
 
           wazaAssets = {
@@ -55,9 +55,9 @@
           # TamaT-LLC/depgraph-cli ships no Intel macOS build; the images only need
           # the Linux ones. Hashes come from each asset's own .sha256 file.
           depgraphAssets = {
-            x86_64-linux = { name = "depgraph-${depgraphVersion}-x86_64-unknown-linux-gnu.tar.gz"; sha256 = "6da50033d2bd89b4a3dae1cd169927e2580db94c5fe197ac562d066bbb8eeec7"; };
-            aarch64-linux = { name = "depgraph-${depgraphVersion}-aarch64-unknown-linux-gnu.tar.gz"; sha256 = "59fcfdd9baa17f0bd39a1f01a09dbfdc98160ecdde3b258227a8ac97ea7be295"; };
-            aarch64-darwin = { name = "depgraph-${depgraphVersion}-aarch64-apple-darwin.tar.gz"; sha256 = "024022e08b7c34773430eba47f49839aea7645d448a929e424cbcaad1b82d065"; };
+            x86_64-linux = { name = "depgraph-${depgraphVersion}-x86_64-unknown-linux-gnu.tar.gz"; sha256 = "eb512a0d9a459301186fcbdf3db1897da1f0234902d467b3c91783c67dd961aa"; };
+            aarch64-linux = { name = "depgraph-${depgraphVersion}-aarch64-unknown-linux-gnu.tar.gz"; sha256 = "9b3e2350e2b0267f311c0f82d9cd450c9d989d447af8a139c03dc53c14db7a13"; };
+            aarch64-darwin = { name = "depgraph-${depgraphVersion}-aarch64-apple-darwin.tar.gz"; sha256 = "6485a15afb4da7dfaa67cafed143972a34a65755a05a51281f65f70c2ae1385f"; };
           };
 
           # Official Node.js builds; hashes are the published SHASUMS256.txt values.
