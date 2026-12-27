@@ -1,4 +1,4 @@
-# Skill security audit · 2026-12-26T05:27Z
+# Skill security audit · 2026-12-27T05:11Z
 
 **Version** `pstack-opencode 0.1.0` · upstream `cursor/plugins@86f7cdeff476`
 **Scanner** APM external scanner — `apm audit --external skillspector` (offline, deterministic)
@@ -39,10 +39,10 @@
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/authentication.md:394 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/governance.md:132 |
 | warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/package-authoring.md:13 |
-| warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:990 |
+| warning | apm/hidden-unicode/skillspector/EA2 | apm-usage/dependencies.md:991 |
 | warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:5 |
-| warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/dependencies.md:297 |
-| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:463 |
+| warning | apm/hidden-unicode/skillspector/RP1 | apm-usage/dependencies.md:298 |
+| warning | apm/hidden-unicode/skillspector/RA2 | apm-usage/dependencies.md:464 |
 | warning | apm/hidden-unicode/skillspector/AST4 | yomiyasu/scripts/yomiyasu_check.py:1544 |
 | warning | apm/hidden-unicode/skillspector/P9 | yomiyasu/scripts/yomiyasu_check.py:4780 |
 | warning | apm/hidden-unicode/skillspector/EA4 | yomiyasu/scripts/yomiyasu_check.py:5277 |
