@@ -19,7 +19,7 @@ dependencies:
 - repo_url: microsoft/apm
   name: apm-usage
   host: github.com
-  resolved_commit: ca36e761c4d80939a21aaf723df397855d321ffd
+  resolved_commit: c4c9fcdd194174e9fa0079ce7183516e1d837d62
   version: unknown
   virtual_path: packages/apm-guide/.apm/skills/apm-usage
   is_virtual: true
@@ -49,7 +49,7 @@ dependencies:
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: 244cae51417deee41b379780be1d82a99fc47284
+  resolved_commit: 63ec49e3d05355cee376883b9e8bbb84e6c248a6
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -88,7 +88,7 @@ dependencies:
     .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml: sha256:0f561216937a8c40049bdcf30345fee5d1d45496a7004464169b3b1962328cc5
     .agents/skills/waza-talk/tests/trigger_tests.yaml: sha256:2d0dc65824dda019fcde1c70ccc1aa63c6450022d7f5d9e7cbfb657faf00f9dc
     .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
-  content_hash: sha256:f44e5e80c99a6ac53a5a304c69198741a6e5e4a3ae8538fa08efa650a2186bf5
+  content_hash: sha256:37499c82fdf5c15c625728696858175589f6b000051eefd5badbb383e4baa31c
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
