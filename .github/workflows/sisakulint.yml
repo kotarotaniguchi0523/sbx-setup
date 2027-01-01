@@ -82,7 +82,7 @@ jobs:
       # Policy gate + inline annotations. SARIF upload is left to the step above
       # (this action's own upload uses the deprecated CodeQL v3 and rejects empty
       # results).
-      - uses: sisaku-security/sisakulint-action@8bfb3391a591a44a73b59acac86f8644112e383f # v1.0.0
+      - uses: sisaku-security/sisakulint-action@36653de2deae4d2e95f777fce3e3b10f9493180e # v1.0.1
         with:
           fail-on: high
           upload-sarif: false
