@@ -49,7 +49,7 @@ dependencies:
 - repo_url: microsoft/waza
   name: waza
   host: github.com
-  resolved_commit: b0f05ae121d0835ee4ea3a4f51413defb966311e
+  resolved_commit: d9600d06cc262091d524e56289c987d6a98f4527
   version: unknown
   package_type: skill_bundle
   deployed_files:
@@ -88,7 +88,7 @@ dependencies:
     .agents/skills/waza-talk/tests/tasks/scope-release-showcase.yaml: sha256:0f561216937a8c40049bdcf30345fee5d1d45496a7004464169b3b1962328cc5
     .agents/skills/waza-talk/tests/trigger_tests.yaml: sha256:2d0dc65824dda019fcde1c70ccc1aa63c6450022d7f5d9e7cbfb657faf00f9dc
     .agents/skills/waza/SKILL.md: sha256:27393b9d1e136b1969a30d76d77439506c5f6b9c75bd05c0a370099c1e04279a
-  content_hash: sha256:41de79202c958baed03e0f51cd5222d1f8dcd2642f0fa6933e460688e3a8a085
+  content_hash: sha256:ca754a25892fc889c47f9a26d00cd19e619dab958846945245fc2d66a18bd65e
 - repo_url: mizchi/explainer
   name: explainer
   host: github.com
